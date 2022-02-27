@@ -1,5 +1,3 @@
-# Materials
-
 To bring colors and textures to your objects, you need to use materials.
 Materials contain information about the textures, effects, colors and so on.
 Materials do not save textures, they just link them.
