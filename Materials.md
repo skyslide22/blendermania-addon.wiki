@@ -17,7 +17,7 @@ Materials need to be linked to an existing nadeo material, in this case "platfor
 -   Gameplay acts similar to physics, only available in trackmania2020.
 -   Color defines the color for "CustomXXX" materials, also only for trackmania2020.
 
-![material stuff](/img/material_link.jpg)
+![material stuff](https://github.com/skyslide22/blender-addon-for-trackmania-and-maniaplanet/wiki/img/material_link.jpg)
 
 For maniaplanet, you can also use custom textures, which are usually stored in titlepacks like the "RPG Titlepack". Here you need to define one DDS texture, like `Documents/Maniaplanet/Items/whatever/mytexture_D.dds` . Additionally, you need to specify a model:
 
@@ -28,4 +28,4 @@ For maniaplanet, you can also use custom textures, which are usually stored in t
 -   <kbd>TDSNI_NIGHT</kbd> TDSNI, but only in night and sunset mood",
 -   <kbd>TIAdd</kbd> Glowing 256bit transparency, only \_I.dds is used",
 
-![material stuff](/img/material_custom.jpg)
+![material stuff](https://github.com/skyslide22/blender-addon-for-trackmania-and-maniaplanet/wiki/img/material_custom.jpg)
