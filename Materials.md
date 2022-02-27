@@ -3,7 +3,7 @@ Materials contain information about the textures, effects, colors and so on.
 Materials do not save textures, they just link them.
 You can use multiple materials for any object.
 
-## Creating Materials
+# Creating Materials
 
 To create materials, open the panel "Materials" in the trackmania addon panel,
 if the panel is hidden, you can display & hide the sidebar with <kbd>N</kbd>.
@@ -27,3 +27,9 @@ For maniaplanet, you can also use custom textures, which are usually stored in t
 -   <kbd>TIAdd</kbd> Glowing 256bit transparency, only \_I.dds is used",
 
 ![material stuff](https://github.com/skyslide22/blender-addon-for-trackmania-and-maniaplanet/wiki/img/material_custom.jpg)
+
+# Using the Materials
+
+To use the created materials, you need to assign them to the object, the object can have multiple materials,
+
+![material stuff](https://github.com/skyslide22/blender-addon-for-trackmania-and-maniaplanet/wiki/img/material_sidebar.jpg)
