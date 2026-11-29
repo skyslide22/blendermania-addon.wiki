@@ -2,33 +2,77 @@
 
 **[Home](Home)** · which workflow do I use?
 
-**Extended (beta)**  
+**Standard (beta)**  
 <sub>Trackmania 2020; Maniaplanet untested</sub>
 
-- [00. Overview & Migrating from Classic](Extended-00.-Overview-&-Migrating-from-Classic)
-- [01. Getting Started](Extended-01.-Getting-Started)
-- [02. Asset Libraries](Extended-02.-Asset-Libraries)
-- [03. Materials](Extended-03.-Materials)
-- [04. Textures & Bitmaps](Extended-04.-Textures-&-Bitmaps)
-- [05. Object Flags & Collections](Extended-05.-Object-Flags-&-Collections)
-- [06. Placement & Templates](Extended-06.-Placement-&-Templates)
-- [07. Vegetation](Extended-07.-Vegetation)
-- [08. Particle FX](Extended-08.-Particle-FX)
-- [09. Preview](Extended-09.-Preview)
-- [10. Exporting Items](Extended-10.-Exporting-Items)
-- [Map Export](Map-Export)
-- [11. Sharing .blend Files](Extended-11.-Sharing-.blend-Files)
-- [12. Troubleshooting](Extended-12.-Troubleshooting)
 
-**Classic**  
+_Basics_
+
+- [00. Overview & Migrating from Legacy](Standard-00.-Overview-&-Migrating-from-Legacy)
+- [01. Getting Started](Standard-01.-Getting-Started)
+- [02. Collections & Item Structure](Standard-02.-Collections-&-Item-Structure)
+- [03. Item Origin](Standard-03.-Item-Origin)
+- [04. Item Properties](Standard-04.-Item-Properties)
+- [05. Mesh Grouping](Standard-05.-Mesh-Grouping)
+- [06. Scaling](Standard-06.-Scaling)
+
+_Geometry & Rendering_
+
+- [10. Materials & Custom Materials](Standard-10.-Materials-&-Custom-Materials)
+- [11. Vertex Colors](Standard-11.-Vertex-Colors)
+- [12. LODs](Standard-12.-LODs)
+- [13. Lightmap](Standard-13.-Lightmap)
+- [14. Lights](Standard-14.-Lights)
+
+_Gameplay_
+
+- [20. Waypoints](Standard-20.-Waypoints)
+- [21. Gates & Trigger Effects](Standard-21.-Gates-&-Trigger-Effects)
+- [22. Pivots & Magnets](Standard-22.-Pivots-&-Magnets)
+- [23. Placement & Advanced Placement](Standard-23.-Placement-&-Advanced-Placement)
+
+_Animation_
+
+- [30. Moving Parts](Standard-30.-Moving-Parts)
+- [31. Animated Textures](Standard-31.-Animated-Textures)
+- [32. Preview](Standard-32.-Preview)
+
+_Reuse & Variants_
+
+- [40. Collection Instances](Standard-40.-Collection-Instances)
+- [41. Linked Meshes & Reuse](Standard-41.-Linked-Meshes-&-Reuse)
+- [42. Variants](Standard-42.-Variants)
+- [43. Attachments](Standard-43.-Attachments)
+
+_Special Items_
+
+- [50. Vegetation & Trees](Standard-50.-Vegetation-&-Trees)
+- [51. Particle FX](Standard-51.-Particle-FX)
+- [52. Embedded Files](Standard-52.-Embedded-Files)
+
+_Assets_
+
+- [60. Asset Libraries](Standard-60.-Asset-Libraries)
+- [61. Default Assets](Standard-61.-Default-Assets)
+- [62. Textures & Bitmaps](Standard-62.-Textures-&-Bitmaps)
+
+_Export & Help_
+
+- [70. Exporting Items](Standard-70.-Exporting-Items)
+- [Map Export](Map-Export)
+- [71. How the Achioto Gbx Converter Works](Standard-71.-How-the-Achioto-Gbx-Converter-Works)
+- [72. Sharing .blend Files](Standard-72.-Sharing-.blend-Files)
+- [73. Troubleshooting](Standard-73.-Troubleshooting)
+
+**Legacy**  
 <sub>Trackmania 2020 & Maniaplanet</sub>
 
-- [01. Install & Configuration](Classic-01.-Install-&-Configuration)
-- [02. Materials](Classic-02.-Materials)
-- [03. Object Manipulation](Classic-03.-Object-Manipulation)
-- [04. Lights, Boosters & Checkpoints](Classic-04.-Lights,-Boosters-&-Checkpoints)
-- [05. UV Maps](Classic-05.-UV-Maps)
-- [06. Converting Troubleshooting](Classic-06.-Converting-Troubleshooting)
-- [07. Exporting](Classic-07.-Exporting)
+- [01. Install & Configuration](Legacy-01.-Install-&-Configuration)
+- [02. Materials](Legacy-02.-Materials)
+- [03. Object Manipulation](Legacy-03.-Object-Manipulation)
+- [04. Lights, Boosters & Checkpoints](Legacy-04.-Lights,-Boosters-&-Checkpoints)
+- [05. UV Maps](Legacy-05.-UV-Maps)
+- [06. Converting Troubleshooting](Legacy-06.-Converting-Troubleshooting)
+- [07. Exporting](Legacy-07.-Exporting)
 - [Map Export](Map-Export)
-- [99. Convert without Addon](Classic-99.-Convert-without-Addon)
+- [99. Convert without Addon](Legacy-99.-Convert-without-Addon)
