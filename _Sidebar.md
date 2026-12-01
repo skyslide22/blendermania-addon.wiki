@@ -53,7 +53,7 @@ _Special Items_
 _Assets_
 
 - [60. Asset Libraries](Standard-60.-Asset-Libraries)
-- [61. Default Assets](Standard-61.-Default-Assets)
+- [61. Internal Game Assets](Standard-61.-Internal-Game-Assets)
 - [62. Textures & Bitmaps](Standard-62.-Textures-&-Bitmaps)
 
 _Export & Help_

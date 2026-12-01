@@ -26,14 +26,15 @@ Everyone else sees the item with **missing textures**, unless you embed them you
 | **Custom materials** with own textures (📄 *own file*) | texture files | [Standard 10. Materials & Custom Materials](Standard-10.-Materials-&-Custom-Materials#custom-materials) |
 | **Vegetation**: texture set images, leaf (propagation) bitmaps | texture files, `.Texture.Gbx` | [Standard 50. Vegetation & Trees](Standard-50.-Vegetation-&-Trees) |
 | **Particle FX** bitmaps | `.Texture.Gbx` | [Standard 51. Particle FX](Standard-51.-Particle-FX) |
-| **Default assets** and your own asset libraries | copies below `Items` | [Standard 61. Default Assets](Standard-61.-Default-Assets) |
+| **Internal game assets** used as texture sets or bitmaps, and your own asset libraries | copies below `Items` | [Standard 61. Internal Game Assets](Standard-61.-Internal-Game-Assets) |
 
-An item that only uses **linked game materials** and game textures needs nothing extra: embedding the item is
-enough.
+An item that only uses **linked game materials**, or **custom materials with game textures** (🌐, e.g. images from
+the internal game assets), needs nothing extra: embedding the item is enough.
 
 > [!NOTE]
-> Game files can't be referenced directly from an item (such items aren't placeable), which is why the default
-> assets are copies below `Items`, and why they count as own files.
+> Game files can't be referenced as an item's own files (such items aren't placeable), which is why texture sets and
+> bitmaps of the internal game assets are copies below `Items` and count as own files. Custom materials are the
+> exception: the game looks up their textures itself.
 
 ## Embed size
 

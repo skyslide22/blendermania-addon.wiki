@@ -28,7 +28,7 @@ What Standard adds:
 | Lightmap analysis per group | [13. Lightmap](Standard-13.-Lightmap) |
 | Placement classes and templates | [23. Placement & Advanced Placement](Standard-23.-Placement-&-Advanced-Placement) |
 | Multi-size export | [06. Scaling](Standard-06.-Scaling) |
-| Asset libraries and default game assets | [60](Standard-60.-Asset-Libraries), [61. Default Assets](Standard-61.-Default-Assets) |
+| Asset libraries and internal game assets | [60](Standard-60.-Asset-Libraries), [61. Internal Game Assets](Standard-61.-Internal-Game-Assets) |
 | Live preview of animations, particles and leaves | [32. Preview](Standard-32.-Preview) |
 
 ## Switching between Standard and Legacy
@@ -76,7 +76,7 @@ Then export one item and test it in the game before converting a whole pack.
 | **Animation** | 30 – 32: moving parts, animated textures, preview |
 | **Reuse & Variants** | 40 – 43: collection instances, linked meshes, variants, attachments |
 | **Special Items** | 50 – 52: vegetation, particle FX, embedded files |
-| **Assets** | 60 – 62: asset libraries, default assets, textures and bitmaps |
+| **Assets** | 60 – 62: asset libraries, internal game assets, textures and bitmaps |
 | **Export & Help** | 70 – 73: exporting, the converter, sharing .blend files, troubleshooting |
 
 New here? Start with [Standard 01. Getting Started](Standard-01.-Getting-Started).

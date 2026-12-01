@@ -56,15 +56,55 @@ assets** (create it in the Materials panel with *Type: Texture Set*; see
 
 | Field | Meaning |
 | --- | --- |
+| **Kind** | What the texture set is in the tree: *Bark / Trunk*, *Leaves* or *Bark Variant*. It decides how many UV maps the meshes need and what they mean, see [Kind and UV maps](#kind-and-uv-maps). |
 | **Images**: Color, Normal, Roughness | The textures of the material, as Image assets. |
 | **Textures (optional)**: Color, Normal, Roughness | Bitmap assets, if you need specific bitmap settings. |
 | **Use Gameplay Effect**, **Use Material Type** | Optional gameplay effect and surface physics. |
 
-The **default assets** contain 106 texture sets taken from the game's own trees (see
-[Standard 61. Default Assets](Standard-61.-Default-Assets)), a good starting point.
+### Kind and UV maps
+
+Every texture set of a game tree has a kind, and it decides what the 2nd and 3rd UV map of its meshes mean. Found in
+the game's 169 trees (the in-game effect of each value is not tested yet):
+
+| Kind | Used by the game for | UV maps in the game's trees | UV map 1 | UV map 2 | UV map 3 |
+| --- | --- | --- | --- | --- | --- |
+| **Bark / Trunk** | trunks and branches (`…Bark`, `…Trunk`) | 2 or 3 | texture | unwrap in 0…1 (`LightMap`) | optional extra map (`VegetUV3`) |
+| **Leaves** | leaf and branch cards (`…Branch`, `…Leaf`) | 1, 2 or 3 | position in the leaf atlas | optional per-card data, **not** a lightmap (`VegetData`) | optional per-card data (`VegetUV3`) |
+| **Bark Variant** | only `VegetMapleTrunk` and `VegetOakBark` | always **3** | texture | unwrap | extra map |
+
+> [!IMPORTANT]
+> UV maps are exported **by position**, not by name: UV map 2 is the unwrap on bark but card data on leaves. Keep
+> their order, and keep bark and leaves in separate meshes.
+
+**When do you need a 3rd UV map?**
+
+- **Bark Variant**: always, the game's bark variants all have 3.
+- **Bark**: optional. 69 of the game's 177 bark meshes have one; its values are small (often negative) offsets, the
+  purpose is unknown. Self-made bark works with 2 (texture + unwrap).
+- **Leaves**: optional and rare (e.g. the snowy fir's leaves). UV maps 2 and 3 of leaves hold per-card data with values
+  far outside 0…1 (up to about ±1000), not texture coordinates. Self-made leaves work with 1 UV map.
+- Imported game trees bring all their UV maps; keep them as they are.
+
+**Vertex colors**: leaf meshes of the game's trees also have a **second color layer** (per-card data, like UV map 2).
+The import creates it and the export writes it back; keep both color layers on imported leaves and don't repaint
+them. Trees without vertex colors stay without.
+
+- The texture set panel shows which UV maps the selected kind uses.
+- The export checks the visible tree meshes (not the invisible collision mesh) and lists mismatches in the popup after the export (the item is exported
+  anyway): more than 3 UV maps (the rest is dropped), Bark Variant with fewer than 3, a mesh mixing Leaves and Bark,
+  a leaf mesh whose UV map 2 is a `LightMap`, a bark mesh whose UV map 2 is leaf data (`VegetData`).
+- Bark meshes with only one UV map get a `LightMap` added at export (as for other meshes); leaf meshes don't.
+- Imported game trees get the right kind and the names above. `VegetData` is left alone by the lightmap generator.
+- Game trees imported from a pak extract use the internal game assets' copies of their textures and bitmaps, see
+  [Importing items from the game](Standard-61.-Internal-Game-Assets#importing-items-from-the-game).
+- Texture sets from before the *Kind* setting (or linked from an older Internal Game Assets build) count as Bark when
+  *Use Material Type* is on, else as Leaves; local ones get that kind stored when the file is opened.
+
+The **internal game assets** contain 107 texture sets taken from the game's own trees (see
+[Standard 61. Internal Game Assets](Standard-61.-Internal-Game-Assets)), a good starting point.
 
 > [!CAUTION]
-> Texture set images are files below `Items`, including the default assets. Like custom material textures, they
+> Texture set images are files below `Items`, including the internal game assets. Like custom material textures, they
 > **must be embedded into the map with EmbedItems**, or other players see the trees without textures. See
 > [Custom materials](Standard-10.-Materials-&-Custom-Materials#custom-materials).
 

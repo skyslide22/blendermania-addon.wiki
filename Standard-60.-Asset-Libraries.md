@@ -9,10 +9,10 @@ Browser*. Blendermania works with four kinds:
 
 | Library | Contains | Needed? |
 | --- | --- | --- |
-| **Addon Textures & Asset Library** | game textures and pre-made materials of the addon | recommended |
-| **TM2020 Material Assets Library** (by BigthirstyTM) | all game materials with game-like shaders and textures | optional (beta) |
-| **Default Assets** | the game's textures as Image, Bitmap and Texture Set assets | rarely (trees, particle FX); see [Standard 61. Default Assets](Standard-61.-Default-Assets) |
+| **TM2020 Material Assets Library** (by BigthirstyTM) | all game materials with game-like shaders and textures | recommended: game-like look of linked materials |
+| **Internal Game Assets** | the game's textures as Image, Bitmap, Texture Set and Custom Material assets | game textures on your meshes (custom materials, no embedding), trees, particle FX; see [Standard 61. Internal Game Assets](Standard-61.-Internal-Game-Assets) |
 | **Custom asset libraries** | your own textures and materials | for own textures |
+| **Legacy: Addon Textures & Asset Library** | the addon's old shader textures and pre-made materials | only for the Legacy workflow, or linked materials without the Material Library |
 
 All of them live in `Documents/Trackmania/Items/_BlenderAssets`. Being inside `Items` matters: items can only use
 files below `Items`.
@@ -58,28 +58,37 @@ The **Asset Library** tab (Blendermania sidebar) manages them:
 
 ## Install & Update
 
-The download boxes are in **Asset Library → Downloads** (also in *Textures → Install & Update* and in the *TM Asset*
+The download boxes are in **Asset Library → Downloads** (addon textures also in *Texture Mods → Install & Update*, internal game assets in the *TM Asset*
 tab):
 
 | Library | Install | Size |
 | --- | --- | --- |
-| Addon Textures & Asset Library | *Install <environment> Textures*, *Install Complete Asset Library* | per environment |
-| TM2020 Material Assets Library | *Install Material Library* (editions *materials only* or *complete*) | about 2.3 / 3.3 GB |
-| Default Assets | *Install Default Assets*, then open the library .blend and run *TM Asset → Export → Export All* | about 1.1 GB |
+| TM2020 Material Assets Library, **Blender 5.3+** | *Add Online Library* (adds BigthirstyTM's extension repository; materials are downloaded by Blender when you use them), then *Download MaterialLib.txt* (needed by the export) | on demand |
+| TM2020 Material Assets Library, offline (any Blender) | *Install Material Library* (editions *materials only* or *complete*) | about 3.0 / 3.4 GB |
+| Internal Game Assets | *Install Internal Game Assets* (bitmaps for FX/trees: open the library .blend and run *TM Asset → Export → Export All*) | about 2.7 GB download, 4.5 GB installed |
+| Legacy: Addon Textures & Asset Library | *Install <environment> Textures*, *Install Complete Asset Library*. Only for the Legacy workflow, or for linked materials without the Material Library (addon shader) | per environment |
 
 - Downloads run in the background with a progress bar and can be cancelled.
 - **Check for Updates** compares the installed versions with the newest releases of both libraries.
 - **Open Folder** shows where a library is installed.
 
+> [!NOTE]
+> With the **online** material library, Blender downloads a material (with its textures) the first time you drag it
+> from the Asset Browser. The Materials panel's *Shader* copy only works with the offline library; with the online
+> one, drag the library material onto your mesh instead.
+
 ![Downloads section with the install boxes of the libraries](img/extended/60-downloads.png)
 
 ## Picking assets
 
-Fields that take an Image or Bitmap asset (in materials, trees, particle FX) have two buttons next to them:
+Fields that take an Image or Bitmap asset (in materials, trees, particle FX) work like this:
 
-- **Pipette**: takes the asset currently **selected in an Asset Browser**. Open an Asset Browser, click the asset,
-  then press the pipette.
-- **Search**: a search list of all matching assets.
+- **Click the field**: a search list of all matching assets of this file, the **TM2020 Internal Game Assets** and
+  your own asset libraries in `Items/_BlenderAssets` (assets from other files are linked). Start typing to filter.
+  Your own libraries show up once they were saved with this addon version.
+- **Pipette** (behind the field): takes the asset currently **selected in an Asset Browser**. Open an Asset Browser,
+  click the asset, then press the pipette.
+- **X**: clears the field.
 
 > [!WARNING]
 > **Don't drag & drop** assets from the Asset Browser into these fields. Blender types the asset's name into the

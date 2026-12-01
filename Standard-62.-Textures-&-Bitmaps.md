@@ -14,7 +14,7 @@ with its game settings. Items then refer to these assets. There are four types:
 | **Texture Set** | a material for tree models, made of Images (and optional Bitmaps) | [vegetation](Standard-50.-Vegetation-&-Trees) |
 | **Custom Material** | a Custom material stored as an asset, reusable in many items | [custom materials](Standard-10.-Materials-&-Custom-Materials#custom-materials) |
 
-The [Default Assets](Standard-61.-Default-Assets) provide hundreds of ready-made ones from the game.
+The [Internal Game Assets](Standard-61.-Internal-Game-Assets) provide hundreds of ready-made ones from the game.
 
 ## Creating assets
 
@@ -43,7 +43,7 @@ An **Image** asset holds one texture file.
   folder are used **in place**; on = they're copied into the library's own folder (e.g. to edit them). Images from
   outside `Items` are always copied, because items can only use files below `Items`.
 - **Game path**: if the image is one of the game's own textures, its path in the game. A custom material then uses
-  the game's texture instead of shipping a file (🌐 *game texture* in the material). Default assets fill this in
+  the game's texture instead of shipping a file (🌐 *game texture* in the material). Internal game assets fill this in
   automatically.
 
 ## Bitmaps and usages
@@ -60,13 +60,16 @@ settings are grouped in sections:
 | **Default Tex Coords** | default UV rotate / scale / translate |
 | **Grass ID** | grass id |
 
+Changes to these settings (and to texture sets and custom materials) are only applied to the asset when you press
+**Update &lt;name&gt;** below them, so you can try values without changing the asset right away.
+
 The **Target** row shows the `.Texture.Gbx` the bitmap is exported to, with a ✓ once it's written.
 
 Some usages have no name in the game's file format; they appear as `Usage29` … `Usage38` (31 = normal map,
 36 = roughness).
 
 > [!TIP]
-> The default assets bring the game's own bitmaps with their settings. If you're unsure which settings a texture needs,
+> The internal game assets bring the game's own bitmaps with their settings. If you're unsure which settings a texture needs,
 > look at a default bitmap with the same purpose (e.g. a particle or leaf bitmap) and use the same values.
 
 ![Bitmap asset with its usage, size and the export target](img/extended/62-bitmap-asset.png)
@@ -89,5 +92,6 @@ Export again after changing an image or a bitmap setting. When an item uses an a
 item's export lists it as a [dropped asset](Standard-73.-Troubleshooting#dropped-assets).
 
 > [!CAUTION]
-> All files from asset libraries are own files below `Items`: maps using such items need **EmbedItems**. See
+> All files from asset libraries are own files below `Items`: maps using such items need **EmbedItems**. The only
+> exception are game images used in a custom material (🌐 *game texture*). See
 > [Standard 52. Embedded Files](Standard-52.-Embedded-Files).

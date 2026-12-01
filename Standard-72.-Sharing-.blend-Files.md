@@ -15,14 +15,14 @@ When a .blend is opened, Blendermania looks for **missing** linked libraries and
 | Missing file | Relinked to |
 | --- | --- |
 | anything inside the other PC's `Trackmania/Items` | the same path inside **your** `Items` |
-| `TM2020_DefaultAssets.blend` | your installed [Default Assets](Standard-61.-Default-Assets) |
+| `TM2020_InternalGameAssets.blend` | your installed [Internal Game Assets](Standard-61.-Internal-Game-Assets) |
 | TM2020 Material Assets Library textures | your installed edition and version of the library |
 | addon textures (`_BlenderAssets/Textures`) | the same file name in your texture folders |
 
 Only missing files are touched; files that exist are never changed.
 
 A popup appears when there's something to report: what was relinked, which libraries are still missing, and what can
-be installed (e.g. the default assets). **Assets from missing libraries are skipped on export.** Other missing files can
+be installed (e.g. the internal game assets). **Assets from missing libraries are skipped on export.** Other missing files can
 be found with Blender's *File → External Data → Find Missing Files*.
 
 To run the check again (e.g. after installing a library): **Asset Library → Check Missing Files**.
@@ -33,7 +33,7 @@ To run the check again (e.g. after installing a library): **Asset Library → Ch
 
 - Keep your own textures and asset libraries **inside `Items`** (e.g. `Items/_BlenderAssets/MyAssets`). Send that
   folder along with the .blend, to be placed at the same spot in the other person's `Items`.
-- Libraries that can be downloaded (default assets, material library, addon textures) don't need to be sent; the
+- Libraries that can be downloaded (internal game assets, material library, addon textures) don't need to be sent; the
   other person installs them (see [Standard 60. Asset Libraries](Standard-60.-Asset-Libraries)).
 - Linked collections from other .blend files have to be sent too, inside `Items` as well.
 

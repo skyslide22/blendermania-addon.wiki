@@ -66,7 +66,8 @@ surface.
 | **Period** | Seconds per animation cycle. |
 | **Time** | *Game Time* (always running) or *Race Time* (follows the race clock). |
 | **Speed U / V** | (Scroll) how far the texture moves per period along U and V. 1 = one full texture width. |
-| **Frame Count, Frames X / Y** | (Flip-book) number of frames and their grid in the atlas. |
+| **Frames X / Y** | (Flip-book) the grid of the atlas: frames per row and per column. |
+| **Frame Count** | (Flip-book) how many frames of the atlas are played before the animation repeats, counted from the bottom row up. **0 = all frames** (Frames X × Frames Y). |
 
 **Limits in the game**
 
@@ -75,7 +76,7 @@ surface.
 - Only the **first 2** animations of a material are used.
 - Only on **static** items: meshes in a moving group don't animate.
 
-Own textures need EmbedItems like any custom texture (see the warning in
+Textures from the game (TM2020 Internal Game Assets) need no embedding; own textures need EmbedItems like any custom texture (see the warning in
 [Custom materials](Standard-10.-Materials-&-Custom-Materials#custom-materials)).
 
 ![Custom material with model TIAdd and a Scroll UV animation](img/extended/31-uv-animation-panel.png)

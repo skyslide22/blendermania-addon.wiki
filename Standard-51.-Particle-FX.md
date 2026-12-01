@@ -75,7 +75,7 @@ Built-in templates: *Embers, Falling Petals, Fireworks, Fountain, Heat Haze, Las
 Nadeo Fogger 16m, Nadeo Sparkler 16m, Nadeo Torch Smoke, Orbiting Emitter, Pulsing Smoke, Rainbow Smoke,
 Smoke Column*.
 
-Their bitmaps come from the [default assets](Standard-61.-Default-Assets) and are linked when you use the template.
+Their bitmaps come from the [internal game assets](Standard-61.-Internal-Game-Assets) and are linked when you use the template.
 To reuse your own effect in another .blend, save it with **Export JSON** and load it there with **Import JSON**.
 
 ## Importing GBX

@@ -4,17 +4,32 @@
 > Using **Legacy** (recommended for Maniaplanet)? → [Legacy 02. Materials](Legacy-02.-Materials)
 <!-- wiki-tools:note:end -->
 
-Every material on an exported mesh has to be made (or updated) with the **Materials** panel (Blendermania tab).
-A plain Blender material doesn't tell the game anything, so the export stops and lists such materials (see
-[Materials the export rejects](#materials-the-export-rejects)).
+## The quick way: drag & drop from the library
+
+With the **TM2020 Material Assets Library** installed ([Standard 60. Asset Libraries](Standard-60.-Asset-Libraries)),
+open an **Asset Browser**, pick the library and **drag a material onto your mesh** (or assign it in the material
+slots). That's it: library materials already carry their game link and export as they are. No extra step in the
+Materials panel is needed.
+
+Only use the **Materials** panel (Blendermania tab) when you want to **change** something the library material
+doesn't have:
+
+- a **color** (for links that support it, see [Color support](#color-support)),
+- a different **physic** (surface, grip, sound),
+- a **gameplay** effect (turbo, no-grip, …),
+- or your own textures (a [custom material](#custom-materials)).
+
+A plain Blender material (not from the library and not made with the panel) doesn't tell the game anything, so the
+export stops and lists such materials (see [Materials the export rejects](#materials-the-export-rejects)).
 
 ## Material types
 
-| Type | What it is | Lives in |
+| Type | What it is | Needs embedding? |
 | --- | --- | --- |
-| **Linked** | A Nadeo game material, picked by its *link* (e.g. `PlatformTech`, `CustomConcrete`). Looks and behaves like the game's own surfaces. | the game; your item only references it |
-| **Custom** | Your own (or game) textures on one of Nadeo's shading models. | this .blend; written into the item. **Own textures must be embedded into the map** ([see below](#custom-materials)) |
-| **Texture Set** | Material of a vegetation tree model, made of Image assets. | this .blend |
+| **Linked** (default) | A Nadeo game material, picked by its *link* (e.g. `PlatformTech`, `CustomConcrete`). Looks and behaves like the game's own surfaces. Drag it from the library, or make one in the panel to change color/physic/gameplay. | No |
+| **Custom** with game textures | Textures of the game (from **TM2020 Internal Game Assets**) on one of Nadeo's shading models. Useful when no link has the look you want. | No |
+| **Custom** with own textures (advanced) | Your own texture files on one of Nadeo's shading models. | **Yes**, the map needs EmbedItems ([see below](#custom-materials)) |
+| **Texture Set** | Material of a vegetation tree model, made of Image assets. | Yes |
 
 Most items use **Linked** materials. Use **Custom** when no game material looks right, and **Texture Set** only for
 trees (see [Standard 50. Vegetation & Trees](Standard-50.-Vegetation-&-Trees)).
@@ -25,7 +40,8 @@ At the top of the panel:
 
 - **Method: Create / Update**. *Create* makes a new material, *Update* changes an existing one (pick it in the
   *Material* field).
-- **Type: Linked / Texture Set / Custom**. On *Update* the type follows the selected material.
+- **Type: Linked / Custom / Texture Set**. *Linked* is the default. On *Update* the type follows the selected
+  material.
 - **Name**. `TM_` is added automatically.
 
 Then assign the material to your meshes as usual in Blender.
@@ -72,9 +88,15 @@ Links that support color: the `Custom…` materials (except `CustomMod…`) and 
 
 ## Custom materials
 
-A **Custom** material uses your own textures with one of Nadeo's shading models. It lives only in this .blend. At
-export, the material's settings are written into the item, but its **own textures stay separate files** below
-`Items` that the item only refers to.
+A **Custom** material puts textures on one of Nadeo's shading models. At export, the material's settings are written
+into the item; the textures are only referenced:
+
+- **Game textures** (Image assets from **TM2020 Internal Game Assets**) are referenced by their path inside the game.
+  They work everywhere, nothing is embedded.
+- **Own textures** stay separate files below `Items` that the item only refers to, and need embedding (below).
+
+The internal game assets also contain ready-made custom materials for texture sets that have no link in the
+material library; drag them from the Asset Browser like library materials.
 
 > [!CAUTION]
 > **Custom materials with your own (non-game) textures require embedding.**
@@ -92,8 +114,16 @@ export, the material's settings are written into the item, but its **own texture
 After an export, the export panel reminds you with *Items use N custom file(s)* and a **Get EmbedItems** button.
 More about what gets embedded and how much space it takes: [Standard 52. Embedded Files](Standard-52.-Embedded-Files).
 
-Create it with *Type: Custom* and a name; then switch to *Update* to set it up. Changes apply directly, no update
-button needed.
+Create it with *Type: Custom* and a name; then switch to *Update* to set it up. Like linked materials, changes are
+only applied when you press **Update &lt;name&gt;** (the button is active as soon as something changed). Selecting the
+material again discards unapplied changes.
+
+A custom material **linked** from an asset library (e.g. the ready-made `CM_…` materials of the internal game
+assets) is read-only: **Make Local Copy** creates an editable copy in your file. Its textures stay linked game
+textures, so still nothing is embedded.
+
+Below the texture slots the panel says whether the material needs embedding: *Game textures only: nothing to embed*,
+or how many own textures (and how many MB) the map will need EmbedItems for.
 
 ![Materials panel with a Custom material: model, physics, gameplay, texture slots and tiling](img/extended/10-material-custom.png)
 
@@ -114,8 +144,9 @@ Roughness can be set, but showed no visible effect in game tests.
 **Other fields**
 
 - **Physics** and **Gameplay**: surface physics and gameplay effect, always written for custom materials.
-- **Textures**: Image assets, picked with the asset picker (pipette = asset selected in the Asset Browser, or the
-  search field; see [Standard 62. Textures & Bitmaps](Standard-62.-Textures-&-Bitmaps)). A small icon shows how
+- **Textures**: Image assets, picked by clicking the field (lists this file's images, the internal game assets and your
+  own asset libraries) or the pipette (asset selected in the Asset Browser); see
+  [Picking assets](Standard-60.-Asset-Libraries#picking-assets). A small icon shows how
   each image reaches the game:
   - 🌐 **game texture**: referenced by its game path, already in the game. No embedding needed.
   - 📄 **own file**: written as a texture file below `Items`. **The map needs EmbedItems** (see the warning above).
@@ -144,6 +175,7 @@ a **Trigger Effect** mesh instead. The direction and strength of the effect are 
 
 ## Materials the export rejects
 
-When an item uses a material that wasn't made with the Materials panel (or one with *Physic* turned on but empty),
+When an item uses a material that is neither from the material library nor made with the Materials panel (or one
+with *Physic* turned on but empty),
 the export stops and shows the **invalid materials** in the export panel. Update them with the Materials panel
 (*Method: Update*) and export again.
