@@ -31,7 +31,8 @@ instance they stop the export of the item (change their type to Point or Spot).
 
 ## Advanced light options
 
-Switch **Simple** to **Advanced** to write the game's lower-level light settings as well:
+Switch **Simple** to **Advanced** to export the light as a full game light with all its settings. Spot count and
+animations need it too; in Simple they aren't exported (the light section says so if one is set).
 
 | Field | Default | Meaning |
 | --- | --- | --- |
@@ -39,14 +40,21 @@ Switch **Simple** to **Advanced** to write the game's lower-level light settings
 | **Specular** | on | Specular highlights on shiny surfaces. |
 | **Cast Shadow** | on | The light casts shadows (Blender's *Shadow* checkbox of the light). |
 | **Inverted** | off | Exported with negative intensity: the light **darkens** its surroundings. |
-| **Attenuation Tension** | 0.3 | Shape of the fall-off curve. |
-| **Attenuation Derivative At Zero** | -1.5 | Shape of the fall-off curve near the light. |
-| **Attenuation HDR Radius Coefficient** | 0.015625 | HDR radius part of the fall-off. |
+| **Attenuation Tension** | 0.3 | How fast the light fades with distance. Near 0: about the same brightness over the whole radius. Higher: steeper fall-off; at 0.6 only the area close to the light is lit, at 1 almost nothing. |
+| **Attenuation Derivative At Zero** | -1.5 | Steepness at the start of the fall-off: how fast the light gets darker right next to it. |
+| **Attenuation HDR Radius Coefficient** | 0.015625 | HDR radius part of the fall-off; no clear effect seen yet. |
+| **Spot Count** | 1 | Spots only: 1–4 spots side by side in one light, in a line along the light's X axis. *Area Emitting Radius* sets how far apart they are. |
+| **Animation** | — | A [light animation](Standard-33.-Light-Animations): the light blinks, pulses or changes colour. |
 
 The defaults are the converter's defaults for these fields. If you only need *Inverted* or want to turn shadows off,
 leave the attenuation values alone.
 
 ![Object section of a spot light in Advanced mode](img/extended/04-object-light.png)
+
+## Light animations
+
+Advanced lights can blink, pulse, flicker or change colour with a **light animation**: see
+[Standard 33. Light Animations](Standard-33.-Light-Animations).
 
 ## Known problems
 
@@ -55,7 +63,8 @@ leave the attenuation values alone.
   one value at a time and check it in the game.
   <!-- check: which concrete problems have you seen with the Advanced options? -->
 - **Lights don't follow moving parts.** All lights of an item are attached to the item's static part (or, if the
-  item has no static mesh, to its first moving group). A light inside a moving group stays where it was exported.
+  item has no static mesh, to its first moving group). A light inside a moving group stays where it was exported;
+  the light section shows a note, and the export lists such lights in a warning.
 - **Items with only trigger meshes can't have lights.** The converter needs a visible mesh to attach the lights to
   and stops with an error otherwise.
 - **Scaling:** with [Scale Configuration](Standard-06.-Scaling), the light distance scales with the item if *Scale

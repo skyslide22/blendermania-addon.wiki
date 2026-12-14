@@ -13,10 +13,11 @@ The **Preview** panel (Blendermania tab) has a toggle for each kind of animation
 
 | Toggle | Plays |
 | --- | --- |
-| **Moving** | moving groups: translation and rotation, around their anchors, including parent groups ([Standard 30. Moving Parts](Standard-30.-Moving-Parts)) |
+| **Moving** | moving groups: translation and rotation, around their anchors, including parent groups ([Standard 30. Moving Parts](Standard-30.-Moving-Parts)), and their flipbook texture animations ([Standard 31. Animated Textures](Standard-31.-Animated-Textures#preview)) |
 | **Particles** | particle FX ([Standard 51. Particle FX](Standard-51.-Particle-FX)) |
 | **Leaves** | falling leaves of vegetation trees ([Standard 50. Vegetation & Trees](Standard-50.-Vegetation-&-Trees)) |
 | **UV** | UV animations of Custom TIAdd materials ([Standard 31. Animated Textures](Standard-31.-Animated-Textures)); visible in Material Preview / Rendered shading |
+| **Lights** | light animations: colour and power of animated lights ([Standard 33. Light Animations](Standard-33.-Light-Animations)); your own values come back when switched off |
 
 And the clock controls:
 
@@ -26,9 +27,10 @@ And the clock controls:
 | **Time (ms)** | Current preview time; drag or type to jump to a moment. |
 | ↺ (reset) | Back to 0 ms. |
 | **Speed** | Playback speed, 1 = real time. |
+| **Active Collection Only** | Only the item of the selected object plays (no object selected: the item of the active collection, *Scene Collection* active = everything). The panel shows which collection that is. Off: every item in the scene. |
 | **Sync with Timeline** | Use Blender's timeline instead of the own clock (see below). |
 
-Everything uses the **same clock**, so moving parts, particles, leaves and UV animations stay in sync, which might not happen in the game.
+Everything uses the **same clock**, so moving parts, particles, leaves, UV and light animations stay in sync, which might not happen in the game.
 
 ![Preview panel with the Moving, Particles, Leaves and UV toggles and the clock controls](img/extended/32-preview-panel.png)
 
@@ -38,7 +40,7 @@ Everything uses the **same clock**, so moving parts, particles, leaves and UV an
 
 **What the preview doesn't show**
 
-- **Moving textures** (atlas frame switching) aren't previewed; check them in the game.
+- Flipbooks on **linked or packed** materials stay still; make the materials local (see [Animated Textures](Standard-31.-Animated-Textures#preview)).
 - Particles and leaves are an approximation of the game's effect (see their pages for the preview-only settings).
 - Without an anchor, the preview rotates a moving group around one of its meshes (the one with *Origin*, otherwise
   the last mesh found). Set an anchor if the pivot point matters.
@@ -58,10 +60,20 @@ By default the preview runs on its **own clock** and never changes Blender's fra
 changes make Blender evaluate keyframes, and with *Auto Keying* on, moving objects would create keyframes.
 
 With **Sync with Timeline** on, the preview follows Blender's timeline instead: frame *Start* = 0 ms, and playing the
-timeline (Space) plays the preview. Useful to scrub frame by frame or to line up with other Blender animation. *Time*
-and *Speed* are replaced by the current frame.
+timeline (Space) plays the preview. Useful to scrub frame by frame or to line up with other Blender animation. *Time* is replaced by the current frame; **Speed** still applies (time = frames since *Start* / fps ×
+speed, below 1 = slow motion; the frame rate only changes the smoothness).
+
+If the longest moving group cycle doesn't fit into the frame range, the panel says so (with the group) and offers
+**Fit Timeline**, which sets the frame range to the full cycle.
 
 > [!WARNING]
 > If **Auto Keying** is on, the panel shows a warning with a button to turn it off. Keyframes on item objects make
 > them jump back on frame changes, and the game ignores them anyway (see
 > [Keyframes on items](Standard-30.-Moving-Parts#keyframes-on-items)).
+
+## Preview in maps
+
+In a [map collection](Standard-80.-Map-Export), placed items play too: a selected placement counts as its item for
+*Active Collection Only*, and items placed inside the scope play with it. Placements with a **Phase Offset** play
+shifted, like in the game (Blendermania shows them with a copy of the item while the preview runs; the copies are
+removed when the preview stops).

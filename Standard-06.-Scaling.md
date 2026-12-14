@@ -61,7 +61,7 @@ The model itself is always scaled. These toggles decide what else follows the si
 | **Scale Light Distance** | on | Light radius (distance) is scaled. |
 | **Scale Lightmap Size** | on | *Override Lightmap Size* values are scaled, so smaller items don't keep large lightmaps. |
 | **Scale Animation Distance** | on | Moving parts move a shorter/longer way (translation min/max). |
-| **Scale Animation Time** | off | Animations (translation, rotation, moving texture) get faster/slower with the size. |
+| **Scale Animation Time** | off | Animations (translation, rotation, flipbook texture animation) get faster/slower with the size. |
 
 Not optional: vegetation propagation (leaf emission positions and spawn radius) always scales with the tree.
 

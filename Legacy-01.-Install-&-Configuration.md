@@ -46,7 +46,7 @@ Blendermania needs to know where the `Nadeo.ini` file is located, on startup the
 - **Game**: Maniaplanet and Trackmania2020 are supported, choose your target game
 - **Ini File**: select your Nadeo.ini file (see above)
 - Open work will open Documents?/Trackmania/Work/Items/ (fbx files here)
-- Open assets will open the Documents?/Trackmania/Items/\_BlenderAssets/ (addon textures, etc)
+- Blendermania opens Documents?/Trackmania/Items/\_Blendermania/ (addon textures, asset libraries, cache; older versions: Items/\_BlenderAssets/)
 
 
 ## Blender related settings

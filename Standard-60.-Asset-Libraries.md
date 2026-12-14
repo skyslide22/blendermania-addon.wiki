@@ -14,39 +14,52 @@ Browser*. Blendermania works with four kinds:
 | **Custom asset libraries** | your own textures and materials | for own textures |
 | **Legacy: Addon Textures & Asset Library** | the addon's old shader textures and pre-made materials | only for the Legacy workflow, or linked materials without the Material Library |
 
-All of them live in `Documents/Trackmania/Items/_BlenderAssets`. Being inside `Items` matters: items can only use
+All of them live in `Documents/Trackmania/Items/_Blendermania/Assets` (older versions: `Items/_BlenderAssets`, still used there; see
+[Folders in Items](Standard-01.-Getting-Started#folders-in-items)). Being inside `Items` matters: items can only use
 files below `Items`.
 
 ## TM2020 Material Assets Library
 
 The **TM2020 Material Assets Library** by BigthirstyTM contains every Trackmania 2020 game material (847) as a Blender
-material with a game-like shader and its textures.
+material with a game-like shader and its textures, plus a **MaterialLib.txt** with all game materials.
 
-With the library installed:
-
-- its **MaterialLib.txt** is used for the material links, and
-- creating a *Linked* material copies the library's shader for that link, so your model looks like in the game
+- Its **MaterialLib.txt** lists all game materials and is the recommended one for the material links (any
+  MaterialLib.txt works). While the **Material Lib** setting is empty or its file isn't found, *Settings* and *Asset
+  Library → Material Library* recommend it with **Download MaterialLib.txt** (and *Use the Offline Library's* if an
+  offline copy is installed).
+- Drag a library material from the Asset Browser onto your mesh: it carries its material link and exports as it is.
+- Creating a *Linked* material copies the library's shader for that link, so your model looks like in the game
   (see [Standard 10. Materials & Custom Materials](Standard-10.-Materials-&-Custom-Materials#material-links)).
 - The addon's own textures are still used first; the library fills in textures the addon doesn't have.
 
-Without it, the addon's shaders and textures are used, and everything works as well.
+Without the library, the addon's shaders and textures are used, and exporting works as well.
+
+**Online library (Blender 5.3+)**: the library is a Blender extension; only a small listing is installed, Blender
+downloads a material (with its textures) the first time you use it. On the first start without a material library,
+Blendermania asks whether to add it (*Don't ask again* in the dialog, or in the add-on preferences).
+
+**Offline copies**: the zip download of older versions is no longer offered (its releases stopped at 1.0.0, the online
+library is updated much more often). An offline copy you installed earlier (with an older Blendermania or BigthirstyTM's
+`Install-Library.ps1`) is still found and used, also when you added its folder by hand under *Preferences → File
+Paths → Asset Libraries*. The **Offline** sub panel shows it while it is installed; remove it to use the online one.
 
 ## Custom asset libraries
 
-Your own textures and materials go into a **custom asset library**: a .blend file inside `Items/_BlenderAssets` that is
+Your own textures and materials go into a **custom asset library**: a .blend file inside `Items/_Blendermania/Assets` that is
 declared as an asset library. Its assets (Image, Bitmap, Texture Set, Custom material; see
-[Standard 62. Textures & Bitmaps](Standard-62.-Textures-&-Bitmaps)) can then be used by every other .blend.
+[Standard 62. Textures & Bitmaps](Standard-62.-Textures-&-Bitmaps), and Light Animation; see
+[Standard 33. Light Animations](Standard-33.-Light-Animations)) can then be used by every other .blend.
 
 The **Asset Library** tab (Blendermania sidebar) manages them:
 
 | Section | What it does |
 | --- | --- |
-| **This File** | Shows whether the open .blend is an asset library. **Declare as Asset Library** turns it into one (the *TM Asset* tab with the asset tools appears); *Undeclare* reverts it. Warns if the file isn't saved or isn't inside `Items/_BlenderAssets`. |
-| **Libraries in _BlenderAssets** | All asset libraries found there. **Import** adds one to Blender's asset libraries (so it shows in the Asset Browser), **Remove** takes it out again (the files stay), **Edit / Open** opens its .blend. |
-| **Create New Custom Asset Library** | Creates an empty library .blend in `_BlenderAssets` and registers it; your current file stays open. |
+| **This File** | Shows whether the open .blend is an asset library. **Declare as Asset Library** turns it into one (the *TM Asset* tab with the asset tools appears); *Undeclare* reverts it. Warns if the file isn't saved or isn't inside `Items/_Blendermania/Assets`. |
+| **Asset libraries** | All asset libraries found in `_Blendermania/Assets` (and the old `_BlenderAssets`). **Import** adds one to Blender's asset libraries (so it shows in the Asset Browser), **Remove** takes it out again (the files stay), **Edit / Open** opens its .blend. |
+| **Create New Custom Asset Library** | Creates an empty library .blend in `_Blendermania/Assets` and registers it; your current file stays open. |
 | **Downloads** | Install boxes for the libraries (see below). |
 
-![Asset Library tab: this file, the list of libraries in _BlenderAssets and the create button](img/extended/60-asset-library-tab.png)
+![Asset Library tab: this file, the list of asset libraries and the create button](img/extended/60-asset-library-tab.png)
 
 > [!CAUTION]
 > Files from your own libraries are **own files**: maps using items with them need **EmbedItems**. See
@@ -58,33 +71,46 @@ The **Asset Library** tab (Blendermania sidebar) manages them:
 
 ## Install & Update
 
-The download boxes are in **Asset Library → Downloads** (addon textures also in *Texture Mods → Install & Update*, internal game assets in the *TM Asset*
-tab):
+Everything is in the **Asset Library** panel (addon textures also in *Texture Mods → Install & Update*, internal game
+assets also in the *TM Asset* tab):
 
-| Library | Install | Size |
+| Sub panel | Install | Size |
 | --- | --- | --- |
-| TM2020 Material Assets Library, **Blender 5.3+** | *Add Online Library* (adds BigthirstyTM's extension repository; materials are downloaded by Blender when you use them), then *Download MaterialLib.txt* (needed by the export) | on demand |
-| TM2020 Material Assets Library, offline (any Blender) | *Install Material Library* (editions *materials only* or *complete*) | about 3.0 / 3.4 GB |
-| Internal Game Assets | *Install Internal Game Assets* (bitmaps for FX/trees: open the library .blend and run *TM Asset → Export → Export All*) | about 2.7 GB download, 4.5 GB installed |
-| Legacy: Addon Textures & Asset Library | *Install <environment> Textures*, *Install Complete Asset Library*. Only for the Legacy workflow, or for linked materials without the Material Library (addon shader) | per environment |
+| **Material Library** (Blender 5.3+) | *Install Online Library* (adds BigthirstyTM's extension repository; needs *Allow Online Access*), then *Download MaterialLib.txt* (needed by the export) | on demand |
+| **Internal Game Assets** | *Install Internal Game Assets* (bitmaps for FX/trees: open the library .blend and run *TM Asset → Export → Export All*) | about 2.7 GB download, 4.5 GB installed |
+| **Helpful Plugins** | optional BigthirstyTM add-ons, see below | per plugin |
+| **Legacy Textures** | *Install <environment> Textures*, *Install Complete Asset Library*. Only for the Legacy workflow, or for linked materials without the Material Library (addon shader) | per environment |
 
 - Downloads run in the background with a progress bar and can be cancelled.
-- **Check for Updates** compares the installed versions with the newest releases of both libraries.
+- **Check for Updates** (↻) compares the installed versions with the newest ones: the online library, its
+  MaterialLib.txt and the internal game assets. *Update to …* installs the new version.
+- **Import** (online library): *Append* is needed. *Pack* gives read-only materials, without flipbook preview; the
+  panel warns.
 - **Open Folder** shows where a library is installed.
 
 > [!NOTE]
-> With the **online** material library, Blender downloads a material (with its textures) the first time you drag it
-> from the Asset Browser. The Materials panel's *Shader* copy only works with the offline library; with the online
-> one, drag the library material onto your mesh instead.
+> With the online library, the Materials panel's *Shader* copy only works for materials Blender has downloaded
+> already; drag the library material onto your mesh to download it.
 
-![Downloads section with the install boxes of the libraries](img/extended/60-downloads.png)
+![Asset Library panel with the material library, internal game assets and the other sub panels](img/extended/60-downloads.png)
+
+### Helpful Plugins
+
+Optional add-ons by BigthirstyTM (Blender 5.3+), installed only when you click *Install*. Each adds its own extension
+repository; Blender downloads it in the background. The trash button uninstalls it again (like *Preferences →
+Add-ons*).
+
+| Plugin | What | Size |
+| --- | --- | --- |
+| **Studio Lights** | 20 Trackmania HDRIs for the viewport (*Material Preview*: the `TM2020_` lights) and for [item icons](Standard-70.-Exporting-Items#icons) | about 380 MB download, 670 MB installed |
+| **Materials Toolbox** | foliage preview on terrain materials, animations on the preview clock | about 30 MB |
 
 ## Picking assets
 
 Fields that take an Image or Bitmap asset (in materials, trees, particle FX) work like this:
 
 - **Click the field**: a search list of all matching assets of this file, the **TM2020 Internal Game Assets** and
-  your own asset libraries in `Items/_BlenderAssets` (assets from other files are linked). Start typing to filter.
+  your own asset libraries in `Items/_Blendermania/Assets` (assets from other files are linked). Start typing to filter.
   Your own libraries show up once they were saved with this addon version.
 - **Pipette** (behind the field): takes the asset currently **selected in an Asset Browser**. Open an Asset Browser,
   click the asset, then press the pipette.

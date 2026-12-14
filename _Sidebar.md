@@ -36,6 +36,7 @@ _Animation_
 - [30. Moving Parts](Standard-30.-Moving-Parts)
 - [31. Animated Textures](Standard-31.-Animated-Textures)
 - [32. Preview](Standard-32.-Preview)
+- [33. Light Animations](Standard-33.-Light-Animations)
 
 _Reuse & Variants_
 
@@ -43,6 +44,7 @@ _Reuse & Variants_
 - [41. Linked Meshes & Reuse](Standard-41.-Linked-Meshes-&-Reuse)
 - [42. Variants](Standard-42.-Variants)
 - [43. Attachments](Standard-43.-Attachments)
+- [44. Shared Parts](Standard-44.-Shared-Parts)
 
 _Special Items_
 
@@ -59,10 +61,14 @@ _Assets_
 _Export & Help_
 
 - [70. Exporting Items](Standard-70.-Exporting-Items)
-- [Map Export](Map-Export)
 - [71. How the Achioto Gbx Converter Works](Standard-71.-How-the-Achioto-Gbx-Converter-Works)
 - [72. Sharing .blend Files](Standard-72.-Sharing-.blend-Files)
 - [73. Troubleshooting](Standard-73.-Troubleshooting)
+
+_Maps_
+
+- [80. Map Export](Standard-80.-Map-Export)
+- [81. Map Import & Editing](Standard-81.-Map-Import-&-Editing)
 
 **Legacy**  
 <sub>Trackmania 2020 & Maniaplanet</sub>
@@ -74,5 +80,5 @@ _Export & Help_
 - [05. UV Maps](Legacy-05.-UV-Maps)
 - [06. Converting Troubleshooting](Legacy-06.-Converting-Troubleshooting)
 - [07. Exporting](Legacy-07.-Exporting)
-- [Map Export](Map-Export)
+- [08. Map Export](Legacy-08.-Map-Export)
 - [99. Convert without Addon](Legacy-99.-Convert-without-Addon)

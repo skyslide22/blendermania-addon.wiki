@@ -105,10 +105,11 @@ Placement settings can be saved and reused as **templates**:
 - **Insert from Template…** (top of a Custom placement) copies a template's settings into the item, so you can start
   from a template and change it.
 
-Templates come from two places:
+Templates come from three places:
 
 | Source | Stored | Notes |
 | --- | --- | --- |
+| **Built-in** | shipped with Blendermania | Ready-made placements of common game items: BorderSnap4m, Cactus, Flag, InflatableBorder, Lamp, LightSphere, LightTube, Pillar 2/4/8/16 m, Ramp, RoadSign, Screen, ScreenLarge, TrackBarrier, TunnelSupport, Vegetation (and Empty). |
 | **Local** | `%APPDATA%/Blendermania/templates/placement/` | Available in every .blend on this PC. |
 | **Blend** | inside the .blend | A local template is **embedded** into the .blend when you save it with an item using it, so the file works on other PCs too. |
 

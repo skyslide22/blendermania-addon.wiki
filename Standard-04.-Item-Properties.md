@@ -96,7 +96,7 @@ The middle section appears when the selected object is inside a group collection
 
 | Type | Settings | More |
 | --- | --- | --- |
-| **Moving Group** | Anchor, Parent Group, Is Kinematic, Cast Shadow, translation and rotation animations, moving texture | [Standard 30. Moving Parts](Standard-30.-Moving-Parts), [Standard 31. Animated Textures](Standard-31.-Animated-Textures) |
+| **Moving Group** | Anchor, Parent Group, Is Kinematic, Cast Shadow, translation and rotation animations, flipbook texture animation | [Standard 30. Moving Parts](Standard-30.-Moving-Parts), [Standard 31. Animated Textures](Standard-31.-Animated-Textures) |
 | **Container** | none, only organizes | [Standard 02. Collections & Item Structure](Standard-02.-Collections-&-Item-Structure#container-collections) |
 | **Variant** | Variant name, *Hidden in manual cycle*, tags | [Standard 42. Variants](Standard-42.-Variants) |
 | **Attachments / Attachment** | Attachment layout, options and attachment points | [Standard 43. Attachments](Standard-43.-Attachments) |

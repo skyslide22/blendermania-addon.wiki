@@ -6,52 +6,71 @@
 
 Textures can be animated in two ways:
 
-| | **Moving texture** | **UV animation** |
+| | **Flipbook texture animation** | **UV animation** |
 | --- | --- | --- |
 | Set on | a **moving group** | a **Custom material** (model TIAdd) |
-| What it does | switches between frames of a texture atlas, with a time per frame | scrolls the texture, or plays the frames of an atlas as a flip-book |
-| Works on | the meshes of that moving group | every face with that material, on static items only |
-| Typical use | screens, signs with changing pictures, blinking lights | glowing scrolling stripes, flowing light effects |
+| What it does | switches between the cells of a texture atlas, with a time per step | scrolls the texture, or plays the frames of an atlas as a flip-book |
+| Works on | the screen texture (`_I`) of a few game materials on the meshes of that moving group | every face with that material, on static items only |
+| Typical use | screens, signs with changing pictures | glowing scrolling stripes, flowing light effects |
 
-## Moving textures
+## Flipbook texture animations
 
-A moving texture belongs to a [moving group](Standard-30.-Moving-Parts): its meshes show one frame (sub-texture) of an
-**atlas** at a time, and the group switches frames on a schedule.
+A flipbook texture animation (called *Moving Texture* in older versions and in the item config) belongs to a
+[moving group](Standard-30.-Moving-Parts): its meshes show one cell (sub-texture) of an **atlas** at a time, and the
+group switches cells on a schedule.
 
 **Setting it up**
 
 1. Put the meshes into a moving group. If the group shouldn't move, turn **Is Kinematic** off; a texture-only group
    is fine that way.
-2. Use a texture that is an atlas: all frames in one image, in a grid of equal cells.
-3. Turn on **Moving Texture** in the group section of Manipulations and describe the atlas.
-4. Add the frame sequence under **Moving Texture Animations**.
-
-<!-- check: should the mesh UVs cover the first cell (frame 0) of the atlas? -->
+2. Give them a material that takes the animation (see below) with an atlas texture: all cells in one image, in a grid
+   of equal cells. The mesh UVs cover the **whole** atlas (0…1); the game shrinks them to one cell.
+3. Turn on **Flipbook Texture Animation** in the group section of Manipulations and describe the atlas.
+4. Add the sequence under **Flipbook Steps**.
 
 | Field | Meaning |
 | --- | --- |
-| **Num Textures** | Number of frames in the atlas. |
-| **Textures Per Line** | Frames per row. |
-| **Textures Per Column** | Frames per column. |
-| **Top to Bottom** | Frames are counted from the top row down (off: from the bottom up). |
-| **Moving Texture Animations** | The sequence: each entry shows **Texture Id** for **Duration Millis** milliseconds. Up to **12** entries; the sequence loops. |
+| **Textures Per Line** | Cells per row. |
+| **Textures Per Column** | Cells per column (= number of rows). |
+| **Top to Bottom** | Cells are counted from the top row down. Off (default): from the **bottom** row up. |
+| **Flipbook Steps** | The sequence: each step shows **Texture Id** for **Duration Millis** milliseconds. Up to **12** steps; the sequence loops. |
 
-Frame numbers count row by row, starting at 0. An atlas with 8 frames as 4 per line and 2 per column:
+Cells count row by row from the left, starting at 0. An atlas with 8 cells as 4 per line and 2 per column, *Top to
+Bottom* off:
 
 ```
-+----+----+----+----+
-|  0 |  1 |  2 |  3 |
 +----+----+----+----+
 |  4 |  5 |  6 |  7 |
 +----+----+----+----+
+|  0 |  1 |  2 |  3 |
++----+----+----+----+
 ```
 
-The entries can show frames in any order and repeat them, e.g. `0 (500 ms) → 1 (500 ms) → 0 (500 ms) → 2 (2000 ms)`.
+With *Top to Bottom* on, 0–3 is the top row.
+
+A *Texture Id* outside the atlas (*Textures Per Line* × *Textures Per Column* or more) shows **nothing** in the game:
+the step is blank. The step list marks such ids in red. (Blender can't blank the cell: its preview shows the cell
+from the first row again.)
+
+> [!NOTE]
+> Older versions had a **Num Textures** field. The game only uses it to replace every *Texture Id* at or above it with
+> the last one, so the export now always writes *Per Line* × *Per Column*. Imported items keep their look: the
+> importer writes the replaced ids into the steps.
+
+The steps can show cells in any order and repeat them, e.g. `0 (500 ms) → 1 (500 ms) → 0 (500 ms) → 2 (2000 ms)`.
 With *Copy* / *Paste* and the move arrows in the list you can build longer sequences quickly.
 
-![Group section of a moving group with Moving Texture on: atlas layout and a list of texture animations](img/extended/31-moving-texture-panel.png)
+**Which materials take it** (tested in game): only game materials on the *DispIn* shaders
+(`Tech3_Block_TDSN_CubeOut_DispIn` and `…_DispIn_Parallax`, e.g. the Ad and Warp screens), and only their screen
+texture (`_I`). The other textures of the material stay. **Custom materials never take it.** Materials of the
+TM2020 Material Library that are screens bring their own atlas; the flipbook replaces their animation.
 
-![In-game: a sign switching between the frames of its atlas](img/extended/31-moving-texture-ingame.gif)
+The flipbook section lists the group's materials that **don't take it** with a warning: they stay still in the
+game, and the preview leaves them still too.
+
+![Group section of a moving group with Flipbook Texture Animation on: atlas layout and the list of steps](img/extended/31-moving-texture-panel.png)
+
+![In-game: a sign switching between the cells of its atlas](img/extended/31-moving-texture-ingame.gif)
 
 ## UV animations
 
@@ -83,9 +102,23 @@ Textures from the game (TM2020 Internal Game Assets) need no embedding; own text
 
 ## Preview
 
-- **UV animations** play in Blender: turn on **Preview** below the UV animation list (or use the play button). They
-  are visible in *Material Preview* or *Rendered* shading.
-- **Moving textures** are **not** previewed in Blender; check them in the game. The **Preview** panel only shows the
-  movement of the moving group (see [Standard 32. Preview](Standard-32.-Preview)).
+- **Flipbook texture animations** play with the **Moving** toggle of the [Preview](Standard-32.-Preview): the
+  meshes show the cell of the current step (in *Material Preview* or *Rendered* shading).
+  - Material Library materials and materials you set up with the **Flipbook Texture UV** node follow it. Add the node
+    in the Shader Editor (*Add* menu, at the bottom) with the atlas Image Texture node active: it is put in front of it.
+  - **Linked or packed** materials (Asset Browser import method *Link* / *Pack*) can't be changed by the preview. The
+    flipbook section lists them and offers **Make Local**.
+- **UV animations** play with the **UV** toggle (or **Preview** below the UV animation list), in *Material Preview* or
+  *Rendered* shading.
 
-UV animations use the shared preview clock, so they run in sync with moving parts, particle FX and trees.
+Everything uses the shared preview clock, so it runs in sync with moving parts, particle FX and trees.
+
+### Atlas in the UV Editor
+
+The UV Editor's sidebar (Blendermania tab) has an **Atlas** panel for the active object's flipbook or TIAdd flip-book:
+
+- The **cell grid** is drawn over the UVs, with each cell's number; the cell the preview shows right now is filled in.
+- **Show Atlas Image** puts the atlas texture into the editor; the **material button** in the header shows the
+  material's texture of the selected mesh (the atlas if it has one, else the color texture).
+- **Atlas / Cell** view: *Cell* shows only the cell the game shows right now (or a cell you pick with **Pick Cell**),
+  stretched over 0…1, so you can check how your UVs sit on one picture.

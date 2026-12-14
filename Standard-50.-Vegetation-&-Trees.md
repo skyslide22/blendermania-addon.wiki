@@ -58,8 +58,24 @@ assets** (create it in the Materials panel with *Type: Texture Set*; see
 | --- | --- |
 | **Kind** | What the texture set is in the tree: *Bark / Trunk*, *Leaves* or *Bark Variant*. It decides how many UV maps the meshes need and what they mean, see [Kind and UV maps](#kind-and-uv-maps). |
 | **Images**: Color, Normal, Roughness | The textures of the material, as Image assets. |
-| **Textures (optional)**: Color, Normal, Roughness | Bitmap assets, if you need specific bitmap settings. |
+| **Textures (optional)**: Color, Normal, Roughness | Bitmap assets of the same textures. Usually leave them empty, see [Images and bitmaps](#images-and-bitmaps). |
 | **Use Gameplay Effect**, **Use Material Type** | Optional gameplay effect and surface physics. |
+
+### Images and bitmaps
+
+A texture set can hold the same texture twice: as **Image** (the `.dds` file) and as **Bitmap** (a `.Texture.Gbx`
+with texture settings). Found in the game's trees:
+
+- **Images are what the trees use.** Every game texture set has them; the game names them `Veget.Images[Color]`,
+  `[Normal]`, `[Roughness]`. The export also needs them: a texture set without images is not exported.
+- **Bitmaps are rare and carry nothing special.** Only 5 of the 107 different game texture sets have them (e.g.
+  `ItemBase`, `VegetOakBark`, `VegetLaurelBranch`), all with plain default settings (usage Color/Normal/Roughness, no
+  mip bias, no texture coordinate changes). The field has no name in the game (added in a later file version), and
+  what it changes in game is not known. Some of these textures are also used by other game materials (e.g.
+  `ItemBase`), others aren't, so it looks like a leftover of Nadeo's own tools rather than a feature.
+- **Recommendation**: use images only. Bitmaps add a `.Texture.Gbx` per texture that has to be exported (*Export
+  Asset Library*) and embedded into maps, without a known benefit. Imported game trees keep their bitmaps so they
+  round-trip unchanged.
 
 ### Kind and UV maps
 

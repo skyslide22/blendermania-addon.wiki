@@ -94,7 +94,7 @@ The segments play one after the other and then loop. Examples:
 Watch the result in Blender with the **Preview** panel (see [Standard 32. Preview](Standard-32.-Preview)) before
 exporting.
 
-The **Moving Texture** part of the group switches between frames of a texture atlas while it moves; see
+The **Flipbook Texture Animation** part of the group switches between the cells of a texture atlas while it moves; see
 [Standard 31. Animated Textures](Standard-31.-Animated-Textures).
 
 ## Kinematic options

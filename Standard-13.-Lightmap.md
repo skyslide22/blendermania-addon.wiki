@@ -52,6 +52,16 @@ they are.
 Smart UV Project is fine for most simple items. For large or detailed items, or when you want control over which
 faces get more lightmap space, unwrap the LightMap layer yourself and turn the overwrite off.
 
+### UV Layers panel (UV Editor)
+
+The UV Editor's sidebar (Blendermania tab) has a **UV Layers** panel for the selected meshes (all meshes in Edit Mode):
+
+- **BaseMaterial / LightMap** make that layer the active one on all of them at once.
+- **Add BaseMaterial + LightMap** adds the missing layers (and renames short names) like the export does.
+- With several meshes in Edit Mode, the UV Editor shows each mesh's *own* active layer, so you might edit the
+  LightMap of one and the BaseMaterial of another without noticing. The panel and the editor header warn with
+  **Meshes edit different UV layers!** in that case.
+
 ## Lightmap size and overrides
 
 The converter gives every part of the item a lightmap size automatically. You can override it:
@@ -80,6 +90,15 @@ With [Scale Configuration](Standard-06.-Scaling), overrides scale with the item 
    affected mesh gets a *UV* warning whose pencil selects its faces in the UV editor. The .blend has to be saved.
 3. Per group: **LightMap** shows the LightMap layer of the group's meshes, the **pencil** opens them in edit mode
    for unwrapping, and **Override Lightmap Size** sets the group's size.
+
+**Collection instances** are listed with their objects (*instance > object*). Watch for:
+
+- **Instanced in this group: …** (red): an object is instanced more than once into the same group. The copies share
+  their lightmap UVs and overlap each other completely; *UV x2* (or more) marks the mesh. Give the copies their own
+  groups (e.g. different moving groups), or make them real objects with their own lightmap UVs.
+- **Shared: …**: the group is a [shared part](Standard-44.-Shared-Parts), its own file used by
+  every item that uses it. Its lightmap size can't be overridden per item: set *Override Lightmap Size* on the part's
+  objects instead.
 
 When the item changes, the result is marked *Collection changed, re-analyze*.
 

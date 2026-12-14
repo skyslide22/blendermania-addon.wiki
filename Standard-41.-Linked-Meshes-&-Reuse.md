@@ -106,3 +106,8 @@ be different.
   copies). Separate groups alone don't prove the geometry is stored once: the copies also need the same material and
   the same scale (see the table above).
 - In Blender: the user count next to the mesh name tells you how many objects share it.
+
+## Shared parts
+
+Reuse inside one item only saves space in that item. To give reused content its **own file** that several items
+refer to, see [Standard 44. Shared Parts](Standard-44.-Shared-Parts) (advanced).

@@ -27,6 +27,8 @@ Everyone else sees the item with **missing textures**, unless you embed them you
 | **Vegetation**: texture set images, leaf (propagation) bitmaps | texture files, `.Texture.Gbx` | [Standard 50. Vegetation & Trees](Standard-50.-Vegetation-&-Trees) |
 | **Particle FX** bitmaps | `.Texture.Gbx` | [Standard 51. Particle FX](Standard-51.-Particle-FX) |
 | **Internal game assets** used as texture sets or bitmaps, and your own asset libraries | copies below `Items` | [Standard 61. Internal Game Assets](Standard-61.-Internal-Game-Assets) |
+| **Shared parts** | `.Mesh.Gbx`, `.Shape.Gbx` … in `GbxAssets/ItemParts` | [Standard 44. Shared Parts](Standard-44.-Shared-Parts) |
+| **Light animations** | `.tga` files in `GbxAssets/LightAnims` | [Standard 33. Light Animations](Standard-33.-Light-Animations) |
 
 An item that only uses **linked game materials**, or **custom materials with game textures** (🌐, e.g. images from
 the internal game assets), needs nothing extra: embedding the item is enough.
@@ -75,6 +77,8 @@ reference to a map, so other players see your items complete.
 
 - Use it on the **finished map**, before you share or upload it.
 - Run it again after you change items or textures used in the map.
+- The [map export](Standard-80.-Map-Export#embedding) can embed one-time and custom items itself, and lists the
+  items that still need EmbedItems (*Needs EmbedItems*).
 - The export panel reminds you: *Items use N custom file(s)* with a **Get EmbedItems** button. *Don't show again*
   hides that hint for this .blend; the (i) button next to *Items / files* brings it back.
 <!-- check: add the EmbedItems usage steps (input map, output, options) -->

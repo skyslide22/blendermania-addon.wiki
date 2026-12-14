@@ -38,7 +38,7 @@ The library shows up in the Asset Browser as **TM2020 Internal Game Assets**. Ke
 | Used as | In the item | Embedding / export |
 | --- | --- | --- |
 | Image in a **custom material** | referenced by its path inside the game | **Nothing**: works in every map, no export needed |
-| **Texture Set** (trees) | copy below `Items/_BlenderAssets/InternalGameAssets` | own file: the map needs **EmbedItems** |
+| **Texture Set** (trees) | copy below `Items/_Blendermania/Assets/InternalGameAssets` | own file: the map needs **EmbedItems** |
 | **Bitmap** (particle FX, tree leaves) | copy below `Items/…`, as `.Texture.Gbx` | own file: needs **EmbedItems** and the [Texture.Gbx export](#export-asset-library) |
 
 Items can't reference the game's pack files as their own files (such items can't be placed), so texture sets and
@@ -49,7 +49,7 @@ bitmaps use the copies. Custom materials are different: the game resolves their 
 
 1. **Asset Library → Downloads → Internal Game Assets → Install Internal Game Assets** (about 2.7 GB download, 4.5 GB installed, downloaded in the
    background).
-2. The library is installed to `Items/_BlenderAssets/InternalGameAssets` and registered as an asset library.
+2. The library is installed to `Items/_Blendermania/Assets/InternalGameAssets` and registered as an asset library.
 3. Done: images and custom materials can be used right away.
 
 The box shows the installed version and the number of assets. **Check for Updates** looks for a newer release;
@@ -80,7 +80,7 @@ replaces them with the copies of the internal game assets:
   anywhere in a folder named **`GameData`**.
 - Its path inside the game data (e.g. `Stadium/Media/Texture/Image/ItemTreeTrunk_D.dds`) is looked up in the internal
   game assets, and the Image or Bitmap asset with **exactly that path** is linked (`IMG_…`, `BMP_…`).
-- The exported item then refers to the copies below `Items/_BlenderAssets/InternalGameAssets`.
+- The exported item then refers to the copies below `Items/_Blendermania/Assets/InternalGameAssets`.
 - Without the internal game assets installed, the import warns and keeps referencing the extract (such an item doesn't
   work in game). Install them and import again.
 

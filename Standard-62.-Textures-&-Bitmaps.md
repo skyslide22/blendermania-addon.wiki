@@ -27,7 +27,7 @@ In a declared library, the **TM Asset** tab appears:
 4. **Export** writes the game files (see [Exporting Texture.Gbx](#exporting-texturegbx)).
 5. Save the .blend.
 
-The library .blend must be saved **inside** `Items/_BlenderAssets`; otherwise the tab warns that items can't use its
+The library .blend must be saved **inside** `Items/_Blendermania/Assets` (or the old `Items/_BlenderAssets`); otherwise the tab warns that items can't use its
 assets.
 
 ![TM Asset tab: Create Asset with name and type buttons, the active asset and its settings](img/extended/62-tm-asset-tab.png)

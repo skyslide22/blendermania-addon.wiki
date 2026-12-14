@@ -37,11 +37,11 @@ The **Settings** panel at the top of the Blendermania tab:
 
 | Field | Meaning |
 | --- | --- |
-| Buttons | GitHub, Discord, **Open Wiki** (opens the page for the active workflow), folders *Work*, *Items*, *Assets*, *Maps* |
+| Buttons | GitHub, Discord, **Open Wiki** (opens the page for the active workflow), folders *Work*, *Items*, *Blendermania*, *Maps* (see [Folders in Items](#folders-in-items)) |
 | **Author** | Your name, written into your items. |
 | **Game** | Trackmania 2020 or Maniaplanet. |
 | **Ini file** | The game's Nadeo.ini (see above). |
-| **Material Lib** | The material library file used for material links (see [Standard 60. Asset Libraries](Standard-60.-Asset-Libraries)). |
+| **Material Lib** | The MaterialLib.txt used for material links. BigthirstyTM's (all game materials) is recommended: while the field is empty or the file isn't found, **Download MaterialLib.txt** is offered (see [Standard 60. Asset Libraries](Standard-60.-Asset-Libraries#tm2020-material-assets-library)). |
 | **Legacy** | Off: the Standard workflow (this wiki), the default. On: Legacy (Legacy Nadeo Importer). |
 
 Below are sub panels for Blender settings, performance and which Blendermania panels are shown (*Views*).
@@ -51,6 +51,26 @@ Below are sub panels for Blender settings, performance and which Blendermania pa
 > [!NOTE]
 > Standard is made for **Trackmania 2020**. With the game set to Maniaplanet, the Settings panel warns that Standard is
 > untested there; Legacy is recommended for Maniaplanet.
+
+## Folders in Items
+
+Everything Blendermania writes into the game's `Items` folder is in **`Items/_Blendermania`**, so you can see at a
+glance what is safe to delete:
+
+| Folder | What | Safe to delete? |
+| --- | --- | --- |
+| `Assets/` | Asset libraries: the downloads (InternalGameAssets, MaterialAssetsLibrary, AddonAssetsLibrary, DefaultTextures) and your own libraries | Downloads: yes, install them again from the Asset Library tab. Your own libraries: no |
+| `Cache/` | MapItemCache (Place Item list, item icons, items extracted from imported maps), ModCache (unpacked texture mods) | **Yes**, rebuilt when needed |
+| `GbxAssets/` | Files your exported items refer to: LightAnims (light animations), ItemParts (shared parts) | **No**: the items break until you export them again (maps with embedded items are fine) |
+
+Settings → **Addon folders** opens these folders, shows the cache size and has **Clear Cache**. A `README.txt` in
+`_Blendermania` says the same.
+
+> [!NOTE]
+> Older versions used `Items/_BlenderAssets` and `Items/_Shared`. Nothing is moved: downloads and libraries there are
+> still used where they are, and items exported earlier keep referring to their files there. Only new downloads,
+> libraries and exports go into `_Blendermania`. The old `_BlenderAssets/MapItemCache` and `_BlenderAssets/ModCache`
+> are no longer used and can be deleted.
 
 **Optional downloads** (Asset Library tab → Downloads): the addon textures and materials are recommended so models
 look like in the game. See [Standard 60. Asset Libraries](Standard-60.-Asset-Libraries).
