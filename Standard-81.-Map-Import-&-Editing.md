@@ -60,4 +60,4 @@ game items can't be copied (there is no mesh to copy).
 
 If the map uses a texture mod, the Map panel shows **Import Mod: <file>**. It asks before downloading, saves the mod in
 `Skins/Stadium/Mod` and selects it in **Texture Mods**, so the viewport shows the map's look. The download runs in the
-background and can be cancelled.
+background and can be cancelled. More on mods and texture sources: [Texture Mods](Standard-64.-Texture-Mods).

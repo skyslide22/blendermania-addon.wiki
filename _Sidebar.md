@@ -15,6 +15,7 @@ _Basics_
 - [04. Item Properties](Standard-04.-Item-Properties)
 - [05. Mesh Grouping](Standard-05.-Mesh-Grouping)
 - [06. Scaling](Standard-06.-Scaling)
+- [07. Features](Standard-07.-Features)
 
 _Geometry & Rendering_
 
@@ -57,6 +58,8 @@ _Assets_
 - [60. Asset Libraries](Standard-60.-Asset-Libraries)
 - [61. Internal Game Assets](Standard-61.-Internal-Game-Assets)
 - [62. Textures & Bitmaps](Standard-62.-Textures-&-Bitmaps)
+- [63. Importing Items](Standard-63.-Importing-Items)
+- [64. Texture Mods](Standard-64.-Texture-Mods)
 
 _Export & Help_
 

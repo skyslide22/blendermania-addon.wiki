@@ -18,12 +18,18 @@ When a .blend is opened, Blendermania looks for **missing** linked libraries and
 | `TM2020_InternalGameAssets.blend` | your installed [Internal Game Assets](Standard-61.-Internal-Game-Assets) |
 | TM2020 Material Assets Library textures | your installed edition and version of the library |
 | addon textures (`_Blendermania/Assets/DefaultTextures`, older: `_BlenderAssets/Textures`) | the same file name in your texture folders |
+| other game textures (`.dds`), also images of a missing library file | the same file name in your installed [Internal Game Assets](Standard-61.-Internal-Game-Assets); a library that has nothing else in use is removed |
 
 Only missing files are touched; files that exist are never changed.
 
 A popup appears when there's something to report: what was relinked, which libraries are still missing, and what can
 be installed (e.g. the internal game assets). **Assets from missing libraries are skipped on export.** Other missing files can
 be found with Blender's *File → External Data → Find Missing Files*.
+
+**Link materials with missing textures** (e.g. made with the old addon textures) are not relinked: the popup and the
+Materials panel offer **Replace with Material Library**, which swaps them for the same material of the
+[Material Library](Standard-60.-Asset-Libraries#tm2020-material-assets-library) and keeps their link, physics,
+gameplay and color. Veget, FX and custom materials are never replaced; their textures are relinked by file name.
 
 To run the check again (e.g. after installing a library): **Asset Library → Check Missing Files**.
 
