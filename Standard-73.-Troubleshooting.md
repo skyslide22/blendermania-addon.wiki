@@ -57,5 +57,6 @@ e.g. a moving anchor that is ignored). They don't stop the export.
 | **Panels show a red hint instead of their content** | The Nadeo.ini isn't set. [Standard 01](Standard-01.-Getting-Started#nadeoini) |
 | **Wrong asset after drag & drop** | Don't drag assets into fields; use the pipette. [Standard 60](Standard-60.-Asset-Libraries#picking-assets) |
 
-Still stuck? Ask on the Blendermania Discord (button in **Settings**) with the error message, the item's `.json`
-config and, if possible, the `.blend` or `.fbx`.
+Still stuck? Ask on the Blendermania Discord (button in **Settings**) and attach a bug report zip (⚠ button in
+**Settings**): it contains the error messages, the item files and, if you allow it, the `.blend`. See
+[Bugs & Help](Bugs-&-Help).

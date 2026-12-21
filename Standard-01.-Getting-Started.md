@@ -96,6 +96,17 @@ look like in the game. See [Standard 60. Asset Libraries](Standard-60.-Asset-Lib
 
 ![In-game: the first item in the editor's item browser and placed on a block](img/extended/01-first-item-ingame.png)
 
+## Example project & library
+
+To see how finished items are set up, download the example project and its asset library:
+
+| Download | What | Where to put it |
+| --- | --- | --- |
+| [BlenderTesting.blend](https://drive.google.com/file/d/19Oma0xBkrmHWPDpQFarBIIdK8ZNaA4QL/view?usp=drive_link) | Example project with ready-to-export items | Anywhere you like, it doesn't need to be in `Items` |
+| [TestingLibrary.zip](https://drive.google.com/file/d/10dDc1gSlGQ7bMPsr1c5vLOplVHNHtNyH/view?usp=drive_link) | Example custom asset library used by the project | Unzip into `Items/_Blendermania/Assets`, then **Import** it in the **Asset Library** tab (see [Custom asset libraries](Standard-60.-Asset-Libraries#custom-asset-libraries)) |
+
+Install the library first, then open the project and export its items like your own.
+
 Next steps: [item properties](Standard-04.-Item-Properties) (triggers, collision, LODs, …),
 [placement](Standard-23.-Placement-&-Advanced-Placement), [lightmap](Standard-13.-Lightmap), and the
 [overview of all pages](Standard-00.-Overview-&-Migrating-from-Legacy#how-this-wiki-is-organized).

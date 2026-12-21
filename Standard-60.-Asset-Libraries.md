@@ -62,6 +62,10 @@ The **Asset Library** tab (Blendermania sidebar) manages them:
 
 ![Asset Library tab: this file, the list of asset libraries and the create button](img/extended/60-asset-library-tab.png)
 
+> [!TIP]
+> An example custom library to look at: [TestingLibrary.zip](https://drive.google.com/file/d/10dDc1gSlGQ7bMPsr1c5vLOplVHNHtNyH/view?usp=drive_link),
+> used by the example project (see [Example project & library](Standard-01.-Getting-Started#example-project--library)).
+
 > [!CAUTION]
 > Files from your own libraries are **own files**: maps using items with them need **EmbedItems**. See
 > [Standard 52. Embedded Files](Standard-52.-Embedded-Files).

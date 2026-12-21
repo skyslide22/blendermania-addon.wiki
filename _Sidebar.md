@@ -64,6 +64,7 @@ _Export & Help_
 - [71. How the Achioto Gbx Converter Works](Standard-71.-How-the-Achioto-Gbx-Converter-Works)
 - [72. Sharing .blend Files](Standard-72.-Sharing-.blend-Files)
 - [73. Troubleshooting](Standard-73.-Troubleshooting)
+- [Bugs & Help](Bugs-&-Help)
 - [74. Item Icons & Badges](Standard-74.-Item-Icons-&-Badges)
 
 _Maps_
@@ -80,6 +81,7 @@ _Maps_
 - [04. Lights, Boosters & Checkpoints](Legacy-04.-Lights,-Boosters-&-Checkpoints)
 - [05. UV Maps](Legacy-05.-UV-Maps)
 - [06. Converting Troubleshooting](Legacy-06.-Converting-Troubleshooting)
+- [Bugs & Help](Bugs-&-Help)
 - [07. Exporting](Legacy-07.-Exporting)
 - [08. Map Export](Legacy-08.-Map-Export)
 - [99. Convert without Addon](Legacy-99.-Convert-without-Addon)

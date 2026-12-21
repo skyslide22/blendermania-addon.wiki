@@ -14,3 +14,6 @@ Blendermania has two workflows, **Standard** and **Legacy**. Every page in this 
 
 **Where do I switch?** Settings panel, checkbox **Legacy** (off = Standard, the default; on = Legacy). Addon versions without that checkbox only have Legacy.
 <!-- wiki-tools:home:end -->
+
+**Example project**: a ready-made .blend with items and its asset library, see
+[Example project & library](Standard-01.-Getting-Started#example-project--library).
