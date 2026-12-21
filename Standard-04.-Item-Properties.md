@@ -65,10 +65,10 @@ Meshes in a **Tree Model** collection can't be triggers, spawns or *No Merge*; t
 | Field | What it does | More |
 | --- | --- | --- |
 | **Origin / Pivot / Magnet** | Same as for meshes. Empties are the usual choice for these helpers, because they aren't exported themselves. | [Standard 03. Item Origin](Standard-03.-Item-Origin), [Standard 22. Pivots & Magnets](Standard-22.-Pivots-&-Magnets) |
-| **Particle FX** | The empty places a particle effect. The effect itself is edited in the Particle FX panel. | [Standard 51. Particle FX](Standard-51.-Particle-FX) |
+| **FX** | The empty places an FX system (particles, sounds). The effect itself is edited in the FX panel. | [Standard 51. FX](Standard-51.-FX) |
 | **LODs** (collection instances only) | Like for meshes: the instance is only used in the selected LOD levels. | [Standard 40. Collection Instances](Standard-40.-Collection-Instances) |
 
-![Object section of an empty with Origin, Pivot, Magnet and Particle FX](img/extended/04-object-empty.png)
+![Object section of an empty with Origin, Pivot, Magnet and FX](img/extended/04-object-empty.png)
 
 ### Lights
 
@@ -99,7 +99,7 @@ The middle section appears when the selected object is inside a group collection
 | **Moving Group** | Anchor, Parent Group, Is Kinematic, Cast Shadow, translation and rotation animations, flipbook texture animation | [Standard 30. Moving Parts](Standard-30.-Moving-Parts), [Standard 31. Animated Textures](Standard-31.-Animated-Textures) |
 | **Container** | none, only organizes | [Standard 02. Collections & Item Structure](Standard-02.-Collections-&-Item-Structure#container-collections) |
 | **Variant** | Variant name, *Hidden in manual cycle*, tags | [Standard 42. Variants](Standard-42.-Variants) |
-| **Attachments / Attachment** | Attachment layout, options and attachment points | [Standard 43. Attachments](Standard-43.-Attachments) |
+| **Attachments** (item / variant collection) | Variant attachments (points + options) and patch attachments (strips other items snap onto) | [Standard 43. Attachments](Standard-43.-Attachments) |
 | **Tree Model** | Veget tree settings (propagation, leaves, scale variation) | [Standard 50. Vegetation & Trees](Standard-50.-Vegetation-&-Trees) |
 
 ## Item collection properties
@@ -167,7 +167,7 @@ Infixes count anywhere in the name; prefixes only at the start. Neither is case 
 | `_triggerEffect_` | infix | Trigger Effect |
 | `_triggerWaypoint_` | infix | Trigger Waypoint |
 | `_noMerge_` | infix | No Merge |
-| `_particleFX_` | infix | Particle FX (empties) |
+| `_FX_` | infix | FX (empties) |
 
 Objects whose name starts with `delete` aren't exported either.
 

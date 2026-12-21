@@ -49,7 +49,7 @@ _Reuse & Variants_
 _Special Items_
 
 - [50. Vegetation & Trees](Standard-50.-Vegetation-&-Trees)
-- [51. Particle FX](Standard-51.-Particle-FX)
+- [51. FX](Standard-51.-FX)
 - [52. Embedded Files](Standard-52.-Embedded-Files)
 
 _Assets_
@@ -64,6 +64,7 @@ _Export & Help_
 - [71. How the Achioto Gbx Converter Works](Standard-71.-How-the-Achioto-Gbx-Converter-Works)
 - [72. Sharing .blend Files](Standard-72.-Sharing-.blend-Files)
 - [73. Troubleshooting](Standard-73.-Troubleshooting)
+- [74. Item Icons & Badges](Standard-74.-Item-Icons-&-Badges)
 
 _Maps_
 

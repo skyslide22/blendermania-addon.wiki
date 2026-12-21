@@ -17,7 +17,7 @@ A collection becomes an item when all of this is true:
   - a visible **mesh**
   - a **light** (point or spot)
   - a **collection instance** (an empty that instances a collection, see [Standard 40. Collection Instances](Standard-40.-Collection-Instances))
-  - a **particle FX** empty (see [Standard 51. Particle FX](Standard-51.-Particle-FX))
+  - an **FX** empty (see [Standard 51. FX](Standard-51.-FX))
 - It isn't ignored (see [Ignoring collections and objects](#ignoring-collections-and-objects)).
 - It isn't named `Scene`, `Master Collection` or `ignore`.
 
@@ -61,7 +61,7 @@ The export checks the structure and skips items that break these rules (with a p
 | An item collection may **not be inside** a group collection. | Same reason, the other way round. |
 | **Variant** collections must be directly below the item collection. | Each variant is one full version of the item. |
 | **Tree Model** collections must be below the item, a variant or a container. | |
-| **Attachments** and **Attachment** collections hold only collections and empties, no meshes. | They only configure the item, nothing inside is exported as geometry. |
+| The **Attachments** collection holds only helpers (empties, emitters, curves) and containers. | It only configures the item's attachments, nothing inside is exported as geometry. |
 
 The type toggles in the panel are greyed out when a collection can't become that type for one of these reasons.
 
@@ -78,8 +78,8 @@ all other types are **group collections** and belong to the item above them.
 | **Moving Group** | `_movingGroup_` | pink | Its objects move together (kinematics, animations) | [Standard 30. Moving Parts](Standard-30.-Moving-Parts) |
 | **Container** | `_container_` | brown | Only organizes, has no settings of its own | [below](#container-collections) |
 | **Variant** | `_variant_` | yellow | One full version of the item (own meshes, lights, attachments) | [Standard 42. Variants](Standard-42.-Variants) |
-| **Attachments** | `_attachments_` | violet | Holds the attachment collections of the item | [Standard 43. Attachments](Standard-43.-Attachments) |
-| **Attachment** | `_attachment_` | orange | Defines one attachment (layout, options, attachment points) | [Standard 43. Attachments](Standard-43.-Attachments) |
+| **Attachments** | `_attachments_` | violet | Holds the helper objects of the item's variant and patch attachments (created by the addon) | [Standard 43. Attachments](Standard-43.-Attachments) |
+| **Attachment** (old) | `_attachment_` | orange | Older files only: converted to a variant attachment when the .blend is opened | [Standard 43. Attachments](Standard-43.-Attachments) |
 | **Tree Model** | `_treeModel_` | green | A vegetation tree model | [Standard 50. Vegetation & Trees](Standard-50.-Vegetation-&-Trees) |
 
 You set the type with the toggle buttons in the collection section of **Manipulations** (Blendermania tab), or by

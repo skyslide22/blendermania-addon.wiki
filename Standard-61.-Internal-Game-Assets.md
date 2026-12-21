@@ -10,7 +10,7 @@ that have no link in the material library.
 
 Use them when no library (linked) material has the look you want: put game textures on your meshes with a
 [custom material](Standard-10.-Materials-&-Custom-Materials#custom-materials). They're also used by
-[vegetation](Standard-50.-Vegetation-&-Trees) and [particle FX](Standard-51.-Particle-FX) (the built-in FX templates
+[vegetation](Standard-50.-Vegetation-&-Trees) and [FX](Standard-51.-FX) (the built-in FX templates
 use them). For normal items with library materials you don't need them.
 
 ## What is included
@@ -39,7 +39,7 @@ The library shows up in the Asset Browser as **TM2020 Internal Game Assets**. Ke
 | --- | --- | --- |
 | Image in a **custom material** | referenced by its path inside the game | **Nothing**: works in every map, no export needed |
 | **Texture Set** (trees) | copy below `Items/_Blendermania/Assets/InternalGameAssets` | own file: the map needs **EmbedItems** |
-| **Bitmap** (particle FX, tree leaves) | copy below `Items/…`, as `.Texture.Gbx` | own file: needs **EmbedItems** and the [Texture.Gbx export](#export-asset-library) |
+| **Bitmap** (FX, tree leaves) | copy below `Items/…`, as `.Texture.Gbx` | own file: needs **EmbedItems** and the [Texture.Gbx export](#export-asset-library) |
 
 Items can't reference the game's pack files as their own files (such items can't be placed), so texture sets and
 bitmaps use the copies. Custom materials are different: the game resolves their textures itself. See
@@ -60,7 +60,7 @@ has unsaved changes).
 
 ## Export Asset Library
 
-Only needed if you use **bitmaps** (particle FX, tree leaves). The download contains the images, but not the
+Only needed if you use **bitmaps** (FX, tree leaves). The download contains the images, but not the
 game-ready bitmap files (`.Texture.Gbx`); those are made on your PC:
 
 1. Click **Open Library .blend** in the install box (`TM2020_InternalGameAssets.blend`).

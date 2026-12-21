@@ -5,7 +5,7 @@
 <!-- wiki-tools:note:end -->
 
 *Legacy* uses the **Legacy Nadeo Importer** (Nadeo's NadeoImporter.exe) to turn Blender exports into items. *Standard*
-uses the **Achioto Gbx Converter** instead (built on [GBX.NET](https://github.com/BigBang1112/gbx-net)), which is why it supports variants, particle FX,
+uses the **Achioto Gbx Converter** instead (built on [GBX.NET](https://github.com/BigBang1112/gbx-net)), which is why it supports variants, FX,
 vegetation, custom materials, attachments and more. You don't need to know how it works to use it, but knowing the
 steps helps to understand the other pages and the error messages.
 
@@ -40,7 +40,7 @@ Blender settings:
 | Moving groups (animations, anchors) | moving group collections |
 | Waypoint | item collection |
 | LOD distances, Scale, ScaleOptions | item collection |
-| Variants, Attachments, Instances, Veget trees, Particle FX | the matching collections and empties |
+| Variants, Attachments, Instances, Veget trees, FX | the matching collections and empties |
 
 The file stays in the work folder, so you can open it to see what was exported (useful for bug reports).
 
@@ -49,14 +49,14 @@ The file stays in the work folder, so you can open it to see what was exported (
 The main steps:
 
 1. **Reads the FBX** and maps Blender's axes to the game's (Blender Z up = game up).
-2. **Resolves collection instances**: every instance becomes a copy of its source's meshes, lights and particle FX
+2. **Resolves collection instances**: every instance becomes a copy of its source's meshes, lights and FX
    ([Standard 40. Collection Instances](Standard-40.-Collection-Instances)).
 3. **Groups the meshes** by purpose, movement, gameplay direction and LOD levels
    ([Standard 05. Mesh Grouping](Standard-05.-Mesh-Grouping)).
 4. **Converts the meshes**: geometry, UV layers (BaseMaterial, LightMap), vertex colors; meshes that occur several
    times are stored once ([Standard 41. Linked Meshes & Reuse](Standard-41.-Linked-Meshes-&-Reuse)).
 5. **Builds materials**: linked game materials, custom materials and texture sets with their texture references.
-6. **Adds** lights, waypoint triggers and spawn, trigger effects, moving groups, particle FX, vegetation trees,
+6. **Adds** lights, waypoint triggers and spawn, trigger effects, moving groups, FX, vegetation trees,
    placement and attachments.
 7. **Applies the scale** of [Scale Configuration](Standard-06.-Scaling) to the geometry and the configured positions.
 8. **Writes the `.Item.Gbx`** with the icon.

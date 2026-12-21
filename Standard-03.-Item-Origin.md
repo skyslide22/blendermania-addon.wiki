@@ -19,7 +19,7 @@ and uses the first rule that applies:
 | --- | --- | --- |
 | 1 | An object has the **Origin** flag (mesh or empty) | the position of that object |
 | 2 | Otherwise: the first **mesh** or **collection instance** | the position of that object (its orange dot), **not** the center of its geometry |
-| 3 | Otherwise (the item has only lights or particle FX) | the Blender world origin, the item isn't moved |
+| 3 | Otherwise (the item has only lights or FX) | the Blender world origin, the item isn't moved |
 
 Rule 2 is a fallback. In an item with several meshes, which one counts as "first" depends on Blender's internal object
 order, so the origin can jump when you add or rename objects. **For anything with more than one mesh, set an origin.**
@@ -60,7 +60,7 @@ Because the origin is `0, 0, 0` of the item, everything that has a position is m
 - **Moving groups:** *Create Anchor* puts the new moving anchor at the item origin (if the group has no anchor
   yet). See [Standard 30. Moving Parts](Standard-30.-Moving-Parts).
   <!-- check: without an anchor, does a moving group rotate around the item origin? -->
-- **Collection instances, lights, particle FX** end up where they are relative to the origin, exactly like meshes.
+- **Collection instances, lights, FX** end up where they are relative to the origin, exactly like meshes.
 - **Placing the item in the game:** the origin is the point the item is placed with when it doesn't use pivots.
 
 ![In-game: the item placed in the editor, with the placement point at the origin chosen in Blender](img/extended/03-origin-ingame.png)

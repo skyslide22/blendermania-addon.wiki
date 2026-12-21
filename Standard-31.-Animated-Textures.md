@@ -111,7 +111,7 @@ Textures from the game (TM2020 Internal Game Assets) need no embedding; own text
 - **UV animations** play with the **UV** toggle (or **Preview** below the UV animation list), in *Material Preview* or
   *Rendered* shading.
 
-Everything uses the shared preview clock, so it runs in sync with moving parts, particle FX and trees.
+Everything uses the shared preview clock, so it runs in sync with moving parts, FX and trees.
 
 ### Atlas in the UV Editor
 

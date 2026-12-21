@@ -10,7 +10,7 @@ Browser*. Blendermania works with four kinds:
 | Library | Contains | Needed? |
 | --- | --- | --- |
 | **TM2020 Material Assets Library** (by BigthirstyTM) | all game materials with game-like shaders and textures | recommended: game-like look of linked materials |
-| **Internal Game Assets** | the game's textures as Image, Bitmap, Texture Set and Custom Material assets | game textures on your meshes (custom materials, no embedding), trees, particle FX; see [Standard 61. Internal Game Assets](Standard-61.-Internal-Game-Assets) |
+| **Internal Game Assets** | the game's textures as Image, Bitmap, Texture Set and Custom Material assets | game textures on your meshes (custom materials, no embedding), trees, FX; see [Standard 61. Internal Game Assets](Standard-61.-Internal-Game-Assets) |
 | **Custom asset libraries** | your own textures and materials | for own textures |
 | **Legacy: Addon Textures & Asset Library** | the addon's old shader textures and pre-made materials | only for the Legacy workflow, or linked materials without the Material Library |
 
@@ -48,7 +48,8 @@ Paths → Asset Libraries*. The **Offline** sub panel shows it while it is insta
 Your own textures and materials go into a **custom asset library**: a .blend file inside `Items/_Blendermania/Assets` that is
 declared as an asset library. Its assets (Image, Bitmap, Texture Set, Custom material; see
 [Standard 62. Textures & Bitmaps](Standard-62.-Textures-&-Bitmaps), and Light Animation; see
-[Standard 33. Light Animations](Standard-33.-Light-Animations)) can then be used by every other .blend.
+[Standard 33. Light Animations](Standard-33.-Light-Animations), and Sound; see
+[Standard 51. FX](Standard-51.-FX#sounds)) can then be used by every other .blend.
 
 The **Asset Library** tab (Blendermania sidebar) manages them:
 
@@ -102,12 +103,12 @@ Add-ons*).
 
 | Plugin | What | Size |
 | --- | --- | --- |
-| **Studio Lights** | 20 Trackmania HDRIs for the viewport (*Material Preview*: the `TM2020_` lights) and for [item icons](Standard-70.-Exporting-Items#icons) | about 380 MB download, 670 MB installed |
+| **Studio Lights** | 20 Trackmania HDRIs for the viewport (*Material Preview*: the `TM2020_` lights) and for [item icons](Standard-74.-Item-Icons-&-Badges#item-icons) | about 380 MB download, 670 MB installed |
 | **Materials Toolbox** | foliage preview on terrain materials, animations on the preview clock | about 30 MB |
 
 ## Picking assets
 
-Fields that take an Image or Bitmap asset (in materials, trees, particle FX) work like this:
+Fields that take an Image or Bitmap asset (in materials, trees, FX) work like this:
 
 - **Click the field**: a search list of all matching assets of this file, the **TM2020 Internal Game Assets** and
   your own asset libraries in `Items/_Blendermania/Assets` (assets from other files are linked). Start typing to filter.

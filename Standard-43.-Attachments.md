@@ -4,84 +4,161 @@
 > Using **Legacy** (recommended for Maniaplanet)? → [Legacy 01. Install & Configuration](Legacy-01.-Install-&-Configuration)
 <!-- wiki-tools:note:end -->
 
-**Attachments** are points on an item where **other** items attach: spectators on a stand, cars on a podium, lamps
-on a rig, plants in a planter. The attachment's **options** decide which items fit there. Attachments work in any
-item; the attached items can be normal items or items with [variants](Standard-42.-Variants).
+**Attachments** are places on an item where **other** items go: spectators on a stand, cars on a podium, lamps on a
+rig, road signs along an edge. An item can have two kinds, side by side in the **Attachments** panel of the item (or
+variant) collection:
 
-## Attachments collections
+| Kind | Game name | What attaches | How the attached item is chosen |
+| --- | --- | --- | --- |
+| **Variant Attachments** | slot (SPlacement) | an item **variant** whose tags fit the attachment's options | automatically, by tags; right click on the placed item cycles the layouts |
+| **Patch Attachments** | placement patch | any item whose [placement class](Standard-23.-Placement-&-Advanced-Placement#placement-classes) is compatible with the patch's group | by the player, the item snaps onto the patch like a road sign onto a track border |
 
+Attachments work in any item. In an item with [variants](Standard-42.-Variants), attachments of a variant collection
+belong to that variant; attachments of the item collection are shared by all variants.
 
-Attachments are defined in a collection of type **Attachments** inside the item (toggle *Attachments* or
-`_attachments_`). Every collection inside it is one **Attachment** (one kind of attachment point):
+![Attachments panel: Variant Attachments and Patch Attachments sections](img/extended/43-attachments-panel.png)
+
+## Attachments collection
+
+The helper objects (points, emitters, curves) live in a collection of type **Attachments** (`_attachments_`) inside the
+item or variant collection. The addon creates it, with one container per attachment, when you use a **+** (create)
+button next to a source field. Nothing inside it is exported as geometry: it only defines where the attachments are,
+so it needs no materials.
 
 ```
-Stand                       item
-├── Seats                   mesh
-└── _attachments_Points     Attachments collection (only empties / particle objects, no meshes)
-    ├── _attachment_Front   Attachment: Type=Spectator, 30 points
-    └── _attachment_Back    Attachment: Type=Spectator, 30 points
+Stand                         item
+├── Seats                     mesh
+└── _attachments_Helpers      Attachments collection (created by the addon)
+    ├── _container_Front      helpers of the attachment "Front"
+    ├── _container_Back       helpers of the attachment "Back"
+    └── _container_Patches    edge curves of the patch attachments
 ```
 
-Nothing inside an Attachments collection is exported as geometry; it only configures the item.
+The source fields only offer objects and collections inside this item's own Attachments collection.
 
-![Group section of an Attachment collection: layout, preset, attachment points, placeholders and options](img/extended/43-attachment.png)
+> [!NOTE]
+> Files made with the older attachments (one `_attachment_` collection per attachment) are converted
+> automatically when the .blend is opened; the old collections stay as containers.
 
-## Attachment points
+## Variant Attachments
 
-The **points** of an attachment are where the attached items go, with position and rotation:
+A variant attachment is a set of **points** plus **options**. Every point gets one attached item: a variant (of any
+item) whose tags fit one of the options.
 
-- **Empties**: every plain empty in the attachment collection is one point (sorted by name).
-- **Particle systems**: an object with a particle system adds one point per particle (emitter: position and
-  rotation of the particle, hair: the root, pointing along the hair). Great for crowds: scatter hundreds of
-  spectator points with a hair particle system instead of placing empties by hand.
-  If the particle system renders an object or collection you picked yourself (*Render As: Object/Collection*),
-  the points take the position and rotation of those instances, including the settings of the *Rotation* panel.
+| Field | Meaning |
+| --- | --- |
+| **Name** | Name in the list; the helper container is named after it. |
+| **Layout** | Layout index. A placed item shows one layout at a time; **right click** on it cycles them. Attachments with the same layout show together. |
+| **Show** (eye) | Draws placeholder models at the points (see [Placeholders](#placeholders)). |
+| **Sources** | Where the points come from (see below). Several sources add up. |
+| **Options** | What fits (see [Options](#options)). |
 
-The panel shows the number of points. Positions are relative to the [item origin](Standard-03.-Item-Origin).
-Attachments inside collection instances add their points once per instance.
+### Sources
 
-**Show Placeholder** draws a placeholder model at every point of the attachment (a spectator for
-`Type=Spectator`/`PilotSlot`, a Stadium car for `Slot`), at real size and with the rotation that is exported, so you
-can see the result in Blender. It's only a viewport overlay: your particle settings aren't changed. **Hide
-Placeholder** turns it off.
+| Source | Points |
+| --- | --- |
+| **Points Collection** | every empty in the collection, nested collections included, sorted by name |
+| **Empty** | one empty |
+| **Particles** | every particle of an object's particle systems (or one picked system). Good for crowds: scatter hundreds of spectators with a hair particle system. *Ignore Rotation* uses only the positions. |
+| **Curve** | points generated along a curve with a fill rule (count / spacing, alignment, offsets, position across, height), the same rule as a patch layout. Draw the line once, the points follow it. |
 
-![3D viewport: a stand with spectator placeholders on a particle system](img/extended/43-attachment-placeholders.png)
+Every field has a **+** button that creates the helper at the 3D cursor (empty, emitter plane with a hair particle
+system, curve) in the attachment's container.
 
-## Options
+**Facing**: how the points are rotated.
 
-**Options** describe what attaches at the points. Each option is a set of key/value entries; an attachment can have
-several options.
+| Facing | Point sources | Curve sources |
+| --- | --- | --- |
+| **Own Rotation** | each empty / particle keeps its rotation | – |
+| **Patch** | – | forward along the curve, up = curve normal (follows slopes and banking) |
+| **Always Up** | upright, keeps its heading | upright, forward along the curve |
+| **Toward Reference** | upright, the front faces the nearest point of the *Reference* curve | upright, the front faces the reference curve |
+| **World Direction** | upright, the front faces a fixed X/Y/Z direction | same |
+
+The **front** of an attached item is its −Y side in Blender (the way a spectator placeholder looks). *Yaw* turns all
+points of a source around up.
+
+![A stand with a curve source, Toward Reference facing a reference curve, spectator placeholders](img/extended/43-variant-attachment-curve.png)
+
+### Options
+
+An option is a set of key/value tags. A variant fits an option when **all** of the option's tags are among the
+variant's [tags](Standard-42.-Variants#tags):
+
+- extra variant tags don't matter,
+- keys and values are not case sensitive,
+- several options are alternatives (any one fitting is enough),
+- an attachment without options is never filled,
+- a variant that repeats a key (`MatModifier=Grass`, `MatModifier=Dirt`) fits with every value.
+
+If several variants fit, the game spreads them over the points; right click re-rolls.
 
 | Key | Typical values | Meaning |
 | --- | --- | --- |
-| **Type** | Spectator, Podium, Rig, Show, Lamp, Flag, Screen, … | Kind of attachment |
-| **Size** | Small, Big, 4m, … | Size class |
-| **Placement** | ShowFull, Synthetic, … | Placement style |
-| **Variant** | Light, … | Variant to use |
-| **MatModifier** | Dirt, … | Material modifier |
-| **PilotSlot / Slot** | 1, 2, 3 … (written as 01, 02, …) | Podium slots |
+| **Type** | Spectator, Podium, Rig, Show, Screen, Fogger, … | kind of item |
+| **Size** | Small, Big, 4m, 8m, 2x1, … | size class |
+| **Placement** | Show, ShowFull, ShowRace, Synthetic, Wild, … | placement style |
+| **Variant** | Light, Speaker, A, B, … | variant |
+| **MatModifier** | Grass, Dirt, Ice | surface (see below) |
+| **PilotSlot / Slot** | 1, 2, 3 (written 01, 02, 03) | podium positions |
 
-Keys and values can be picked from the known ones or typed freely.
+Keys and values can be picked from the known ones or typed freely; your own tags work as long as your variants use
+the same ones.
 
-**Layout**: index of the attachment layout (default 0).
+**Template** (in the Options header) adds ready-made options. Built-in: every option Nadeo's blocks and items use
+(Show/Screen/Rig/Podium/Spectator/TunnelSupport/…). The buttons next to it save the current options as your own
+template (`%APPDATA%/Blendermania/templates/attachment_options/`) and list / delete your templates.
 
-**Insert from Preset…** fills an attachment with a ready-made option set: *Podium Pilot*, *Podium Car*, *Spectator*,
-*Rig 4m*, *Show Full 4m*, *Vegetation Big*. On the Attachments collection, the *Podium* preset creates all podium
-attachments at once.
-
-> [!NOTE]
-> A **podium** needs separate attachments for the pilot slot and car slots 01, 02 and 03; the panel warns if one is
-> missing.
-
-## Attachments in variant items
-
-Attachments work in any item, with or without variants. In an item with
-[variants](Standard-42.-Variants), an Attachments collection inside a variant belongs to that variant; one outside the
-variants is shared by all of them.
-
-The other direction: an item **with variants** that gets attached somewhere shows the variant whose **tags** match the
-attachment's options (see [Tags](Standard-42.-Variants#tags) for examples).
+**Insert from Preset…** (top of the section) creates complete attachment sets, e.g. *Podium*: pilot slots and car
+slots 01–03.
 
 > [!NOTE]
-> Don't confuse attachments with the **Attachment Configuration** of the placement (placing the item onto block patch
-> groups); see [Standard 23. Placement & Advanced Placement](Standard-23.-Placement-&-Advanced-Placement#placement-classes).
+> A **podium** needs the pilot slots and the car slots 01, 02 and 03; the panel warns if one is missing.
+
+> [!TIP]
+> **Block surfaces**: vanilla blocks carry one surface tag, `MatModifier=Grass`, `Dirt` or `Ice`. An item placed on
+> such a block shows its variant with that tag. Give your variants a `MatModifier` tag to get surface-dependent
+> looks.
+
+### Vanilla tags list
+
+Which tags do Nadeo's items and blocks use? The
+**[vanilla attachment list](https://docs.google.com/spreadsheets/d/1pcve_1i4YMKMKnoHWH0SCJMJAdqodTh9e-znWT8MxiA/edit?usp=sharing)**
+(Google Sheet) lists the variant attachments and patch attachments of the vanilla items and blocks: every slot
+option and item variant, which items fill them, which blocks/items have them, which block surfaces pick which
+variant, and the patch groups with the items that snap onto them. Use it to find the right options for your item.
+
+> [!TIP]
+> Press **Ctrl+F** in the sheet to search for an option, a tag or an item name.
+
+### Placeholders
+
+**Show** (eye, per attachment, or the eye buttons for all) draws a placeholder model at every point, at real size and
+with the exported rotation: a spectator for `Type=Spectator`/`PilotSlot`, a Stadium car for `Slot`, a lamp for
+`Lamp`/`Rig`/`Tree`. Other types have no placeholder model yet. It's only a viewport overlay.
+
+## Patch Attachments
+
+A patch attachment is a strip on your item that items with a **placement class** snap onto, like road signs onto a
+track border. The strip lies between two curves:
+
+| Field | Meaning |
+| --- | --- |
+| **Group** | patch group; items whose *Compatible Patch Groups* contain it snap on. Pick a vanilla group (`Border`, `BorderOpen`, `Top`, `Wall`, …) to accept Nadeo's items (which items use which group: see the [vanilla attachment list](#vanilla-tags-list)), or name your own group for your own items. |
+| **Edge A / Edge B** | the two edge curves of the strip, both drawn in the same direction. The **+** buttons create them. |
+| **Point Spacing** | the edges are resampled this far apart (vanilla blocks: 1 m). |
+| **Reverse Direction** | runs the patch the other way: the snapped items face the other direction. |
+| **Frame Yaw** | rotation of the patch frame (vanilla borders 90°). Effect not fully known yet. |
+| **Show** | outline in the viewport; *Outlines* shows/hides all. |
+
+Tested in game: patches follow curves and slopes, work in both directions (items face along the edge direction), and
+can exist in one variant only.
+
+The item that snaps on needs a placement class: *Placement* → Advanced → *Attachment Configuration* with the patch's
+group in *Compatible Patch Groups*, a *Size Group* that fits the strip width, and a *Patch Layout* (spacing,
+position across). See [Standard 23. Placement & Advanced Placement](Standard-23.-Placement-&-Advanced-Placement#placement-classes).
+
+![Patch attachment: two edge curves, the outline and road signs snapped on in game](img/extended/43-patch-attachment.png)
+
+> [!NOTE]
+> A strip shorter than the layout spacing shows nothing: a layout with 16 m spacing needs a strip longer than 16 m.

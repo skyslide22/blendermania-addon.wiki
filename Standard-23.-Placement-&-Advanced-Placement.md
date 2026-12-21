@@ -76,8 +76,9 @@ Nadeo's road signs or light tubes sit on track borders. In the game this is call
 *Pillar2m*, *RoadSign*.
 
 > [!NOTE]
-> This is a different thing from the item's **Attachments** collections (points where other items attach); see
-> [Standard 43. Attachments](Standard-43.-Attachments).
+> The other direction: your own items can have strips that placement class items snap onto, see
+> [Patch Attachments](Standard-43.-Attachments#patch-attachments). Points where item **variants** attach are
+> [Variant Attachments](Standard-43.-Attachments#variant-attachments).
 
 ![Attachment Configuration with compatible patch groups and a patch layout](img/extended/23-placement-attachment.png)
 

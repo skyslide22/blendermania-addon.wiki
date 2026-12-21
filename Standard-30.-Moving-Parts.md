@@ -97,6 +97,21 @@ exporting.
 The **Flipbook Texture Animation** part of the group switches between the cells of a texture atlas while it moves; see
 [Standard 31. Animated Textures](Standard-31.-Animated-Textures).
 
+## Templates
+
+Moving settings can be reused as templates:
+
+- **Moving Group Template…** (below *Is Kinematic*) sets the whole group: kinematic options, translation, rotation
+  and flipbook. A part the template doesn't have is switched off. Anchor and parent group are not changed.
+- **Template** in the *Translation*, *Rotation* and *Flipbook* headers sets only that part (and switches it on).
+- The buttons next to them save the current settings as your own template and list / delete your templates
+  (`%APPDATA%/Blendermania/templates/moving*/`).
+
+Built-in examples: *Elevator 8m*, *Sliding Door*, *Turntable*, *Pendulum*, *Spinning Lift*, *Animated Screen 4x4*,
+and single translations, rotations and flipbooks. Axes are the anchor's local axes (Z = up).
+
+![Moving group with the template buttons](img/extended/30-moving-templates.png)
+
 ## Kinematic options
 
 | Field | Default | Meaning |

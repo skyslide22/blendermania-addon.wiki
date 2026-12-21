@@ -52,7 +52,7 @@ e.g. a moving anchor that is ignored). They don't stop the export.
 | **Pivot positions are off** | Pivots are relative to the item origin; the origin moved. [Standard 22](Standard-22.-Pivots-&-Magnets) |
 | **Moving part has no collision** | It has a *Parent Group*: relative moving groups have no collision. [Standard 30](Standard-30.-Moving-Parts#relative-moving-groups) |
 | **Light doesn't move with its moving part** | Lights are attached to the static part. [Standard 14. Lights](Standard-14.-Lights) |
-| **Particle effect invisible** | An emitter with empty expressions or spawn values of 0. Start from a template or an imported game effect. [Standard 51](Standard-51.-Particle-FX) |
+| **Particle effect invisible** | An emitter with empty expressions or spawn values of 0. Start from a template or an imported game effect. [Standard 51](Standard-51.-FX) |
 | **Item too big for the map** | Link repeated parts, use smaller textures. [Standard 41](Standard-41.-Linked-Meshes-&-Reuse), [Standard 52](Standard-52.-Embedded-Files#embed-size) |
 | **Panels show a red hint instead of their content** | The Nadeo.ini isn't set. [Standard 01](Standard-01.-Getting-Started#nadeoini) |
 | **Wrong asset after drag & drop** | Don't drag assets into fields; use the pipette. [Standard 60](Standard-60.-Asset-Libraries#picking-assets) |

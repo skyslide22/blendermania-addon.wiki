@@ -88,7 +88,7 @@ problem; the other items are exported normally.
 | *Invalid item collection* / *Invalid group* | an item collection inside a group, or a group containing an item collection | [Standard 02. Collections & Item Structure](Standard-02.-Collections-&-Item-Structure#rules) |
 | *Invalid variants* / *Variant warnings* | variant setup | [Standard 42. Variants](Standard-42.-Variants) |
 | *Invalid tree models* | non-texture-set materials, moving groups in a tree | [Standard 50. Vegetation & Trees](Standard-50.-Vegetation-&-Trees) |
-| *Invalid particle fx* | broken effect, or particle FX in a moving group | [Standard 51. Particle FX](Standard-51.-Particle-FX) |
+| *Invalid FX* | broken effect, or FX in a moving group | [Standard 51. FX](Standard-51.-FX) |
 | *Unsupported lights* | sun or area lights | [Standard 14. Lights](Standard-14.-Lights) |
 | *Invalid scale settings* | scale steps of 0 % or less | [Standard 06. Scaling](Standard-06.-Scaling) |
 | *Invalid object* | LODs turned on without a level | [Standard 12. LODs](Standard-12.-LODs) |
@@ -100,41 +100,10 @@ After the config is written, a popup also lists **assets that couldn't be used**
 
 ## Icons
 
-Every item gets an icon for the editor's item browser, rendered from the item at export. Settings in **Export Items
-→ Item Icon**:
-
-| Field | Meaning |
-| --- | --- |
-| Refresh button (header) | Render a new icon on every export. Off: keep existing icons. |
-| **World** | Lighting of the render; **HDRI** lights it with an HDRI of Blender's studio lights (pick one, with *Rotation* and *Strength*; BigthirstyTM's *Studio Lights* add 20 Trackmania HDRIs, see [Helpful Plugins](Standard-60.-Asset-Libraries#helpful-plugins)). |
-| **Cam** | Camera angle of the icon. |
-| **Style** | Color view transform, only for the icon (the scene's color management stays): *Standard* keeps colors as picked, AgX/Filmic tone map and desaturate. |
-| **Fill space** | How much of the icon the item fills. |
-| **Bground** | *None* (transparent), the *World* (sky/HDRI) behind the item, or a solid *Color* (the world still lights the item). |
-| **Do a test render** | Renders the icon of the active item without exporting. |
-
-Objects named with the `_icon_only_` prefix appear only in the icon, not in the item.
-
-![Item Icon sub panel with world, camera, style, fill space and background](img/extended/70-icon-panel.png)
-
-### Icon badges
-
-The converter can draw small **badges** onto the icon that show what's inside the item, so you find it quicker in
-the item browser. They are added during the conversion (not in the test render) and also work with an existing icon.
-Turn them on and pick which ones in **Export Items → Icon Badges**:
-
-| Where | Badges |
-| --- | --- |
-| Top left | **Waypoint**: start, finish, checkpoint, multilap, dispenser |
-| Top row | **Variants**, **Moving**, **Podium**, **Spectators**, **Placement** (attaches to placement groups or has patch layouts), **Particle FX**, **Lights** (a moon = night only), **Veget Tree**, **Embedded** (own textures/assets that get embedded into maps), **LODs** (off by default) |
-| Left edge | **Physics** of the surfaces, the most special first (up to *Max physics badges*) |
-| Bottom left | **Ghost**: nothing of the item collides |
-| Bottom | **Scale** in percent, for scaled exports (hidden at 100 %) |
-| Bottom right | **Effect**: gameplay effect of a trigger or surface (turbo, reset, …) |
-
-Per item, **Manipulations → item collection → Icon** sets how the physics badges are chosen: **Auto** (the converter
-picks the most special surfaces of the item's materials) or **Fixed** (up to 4 badges you choose, stacked up the left
-edge).
+Every item gets an icon for the editor's item browser, rendered from the item at export (**Export Items → Item
+Icon**). The converter can also draw **badges** onto it that show what's inside the item (**Export Items → Icon
+Badges**). Settings, badges and the physics badge mode are explained in
+[Standard 74. Item Icons & Badges](Standard-74.-Item-Icons-&-Badges).
 
 ## Export folders
 

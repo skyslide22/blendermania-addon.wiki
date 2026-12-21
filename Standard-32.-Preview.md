@@ -14,7 +14,7 @@ The **Preview** panel (Blendermania tab) has a toggle for each kind of animation
 | Toggle | Plays |
 | --- | --- |
 | **Moving** | moving groups: translation and rotation, around their anchors, including parent groups ([Standard 30. Moving Parts](Standard-30.-Moving-Parts)), and their flipbook texture animations ([Standard 31. Animated Textures](Standard-31.-Animated-Textures#preview)) |
-| **Particles** | particle FX ([Standard 51. Particle FX](Standard-51.-Particle-FX)) |
+| **FX** | FX: particles ([Standard 51. FX](Standard-51.-FX)); **Sound** below it plays their sounds, **FX Options** sets the game phase |
 | **Leaves** | falling leaves of vegetation trees ([Standard 50. Vegetation & Trees](Standard-50.-Vegetation-&-Trees)) |
 | **UV** | UV animations of Custom TIAdd materials ([Standard 31. Animated Textures](Standard-31.-Animated-Textures)); visible in Material Preview / Rendered shading |
 | **Lights** | light animations: colour and power of animated lights ([Standard 33. Light Animations](Standard-33.-Light-Animations)); your own values come back when switched off |

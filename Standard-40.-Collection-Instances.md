@@ -43,7 +43,7 @@ Street                       item
 | Pivots and magnets | yes, they count for the item |
 | Moving groups | yes |
 | Tree models | yes |
-| Particle FX empties | yes, once per instance (not in a moving group, see [Limitations](#limitations)) |
+| FX empties | yes, once per instance (not in a moving group, see [Limitations](#limitations)) |
 | Attachment helpers | no (never exported as geometry) |
 
 **Settings of the instance empty** (object section of Manipulations): Origin, Pivot, Magnet and **LODs**.
@@ -53,9 +53,9 @@ Street                       item
 > meshes inside the source. LODs off on the instance = visible at every distance, even if a mesh in the source has
 > LODs. See [Standard 12. LODs](Standard-12.-LODs).
 
-An instance inside a **moving group** moves with that group (particle FX can't, see [Limitations](#limitations)).
+An instance inside a **moving group** moves with that group (FX can't, see [Limitations](#limitations)).
 An instance inside a **variant** belongs to that variant, with everything it brings along: meshes, lights and
-particle FX.
+FX.
 
 ## Reusing geometry
 
@@ -87,8 +87,8 @@ Linked files must be found on the PC that exports. When sharing .blend files, se
 
 ## Limitations
 
-- **Particle FX don't move.** An instance that contains particle FX (also in nested instances) can't be inside a
-  moving group, and particle FX in a moving group of the source aren't allowed either. The export skips the item
+- **FX don't move.** An instance that contains FX (also in nested instances) can't be inside a
+  moving group, and FX in a moving group of the source aren't allowed either. The export skips the item
   with a message. Place the instance outside the moving group.
 - **Lights** in a source must be point or spot lights; any other type stops the export of the item with a message.
 - The instance's **LODs replace** the LODs of the source's meshes (see above).

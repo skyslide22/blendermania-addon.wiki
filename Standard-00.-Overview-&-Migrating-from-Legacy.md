@@ -19,7 +19,7 @@ What Standard adds:
 | Feature | Page |
 | --- | --- |
 | Variants and attachments | [42. Variants](Standard-42.-Variants), [43. Attachments](Standard-43.-Attachments) |
-| Particle effects | [51. Particle FX](Standard-51.-Particle-FX) |
+| Effects (particles, sounds) | [51. FX](Standard-51.-FX) |
 | Vegetation trees with falling leaves | [50. Vegetation & Trees](Standard-50.-Vegetation-&-Trees) |
 | Custom materials with own textures, animated glow | [10. Materials & Custom Materials](Standard-10.-Materials-&-Custom-Materials) |
 | Moving parts with relative groups, animated textures | [30. Moving Parts](Standard-30.-Moving-Parts), [31. Animated Textures](Standard-31.-Animated-Textures) |
@@ -75,7 +75,7 @@ Then export one item and test it in the game before converting a whole pack.
 | **Gameplay** | 20 – 23: waypoints, gates and trigger effects, pivots and magnets, placement |
 | **Animation** | 30 – 32: moving parts, animated textures, preview |
 | **Reuse & Variants** | 40 – 43: collection instances, linked meshes, variants, attachments |
-| **Special Items** | 50 – 52: vegetation, particle FX, embedded files |
+| **Special Items** | 50 – 52: vegetation, FX, embedded files |
 | **Assets** | 60 – 62: asset libraries, internal game assets, textures and bitmaps |
 | **Export & Help** | 70 – 73: exporting, the converter, sharing .blend files, troubleshooting |
 

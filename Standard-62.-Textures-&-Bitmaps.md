@@ -10,7 +10,7 @@ with its game settings. Items then refer to these assets. There are four types:
 | Type | What it is | Used by |
 | --- | --- | --- |
 | **Image** | a texture file (the picture itself) | Custom materials, Texture Sets |
-| **Bitmap** | an image plus the game's texture settings, exported as a `.Texture.Gbx` | Particle FX, leaf animation of trees, optional in Texture Sets |
+| **Bitmap** | an image plus the game's texture settings, exported as a `.Texture.Gbx` | FX, leaf animation of trees, optional in Texture Sets |
 | **Texture Set** | a material for tree models, made of Images (and optional Bitmaps) | [vegetation](Standard-50.-Vegetation-&-Trees) |
 | **Custom Material** | a Custom material stored as an asset, reusable in many items | [custom materials](Standard-10.-Materials-&-Custom-Materials#custom-materials) |
 
