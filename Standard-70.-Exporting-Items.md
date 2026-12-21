@@ -65,6 +65,9 @@ The item's path inside `Items` follows the collection hierarchy (see
 - **UV LightMap / UV BaseMaterial**: automatic UV generation at export (see
   [Standard 13. Lightmap](Standard-13.-Lightmap#automatic-lightmap-uvs)).
 - **Item Icon**: see [Icons](#icons).
+- **Options** (collapsed): *Error on meshes without material*, *Folder links for far assets* (see
+  [Far asset files and folder links](#far-asset-files-and-folder-links)) and what to do with a *moving group without
+  collision*.
 
 **While converting**
 
@@ -97,6 +100,54 @@ problem; the other items are exported normally.
 
 After the config is written, a popup also lists **assets that couldn't be used** (see
 [Standard 73. Troubleshooting](Standard-73.-Troubleshooting#dropped-assets)).
+
+## Far asset files and folder links
+
+Items that use files of an [asset library](Standard-60.-Asset-Libraries) (textures, particle bitmaps, sounds) point
+to them with a relative path. **The game only places an item whose files are at most 4 folders above it.** With one
+folder more, the item shows in the editor's item browser but **can't be placed**, without any error message. This
+happens to items in deep collection hierarchies, e.g. `Items/MyProject/Track/Deco/Lamps/Lamp.Item.Gbx` using a
+library in `Items/_Blendermania/Assets/...` (5 folders up).
+
+> [!TIP]
+> You don't have to do anything: **Export Items → Options → Folder links for far assets** is **on** by default and
+> fixes this automatically.
+
+**What the export does**
+
+After each convert, Blendermania checks the files the item uses. For a file that is too far away it creates a
+**folder link** (a Windows junction, no admin rights needed) to the asset library, at most 4 folders above the item,
+and makes the item use the file through it:
+
+```
+Items/MyProject/_Assets_MyLibrary   →  Items/_Blendermania/Assets/MyLibrary   (folder link)
+Items/MyProject/Track/Deco/Lamps/Lamp.Item.Gbx   uses   ../../../_Assets_MyLibrary/Texture/Lamp.Texture.Gbx
+```
+
+- The link is named `_Assets_<library>` and sits in the folder 4 levels above the item, so all items of a project
+  below it **share one link**. An existing link to the same library 1 to 4 folders above the item is reused.
+- Nothing is copied: the link shows the library's files, the files exist once.
+- The export panel lists, below the items, which link an item *created* or *uses*.
+- Items that are close enough are not changed.
+
+> [!WARNING]
+> A folder link looks like a normal folder. **Don't delete files inside it**: that deletes them in the library. To
+> remove only the link, delete the `_Assets_…` folder itself in Explorer, or run `rmdir` on it.
+
+**Turning it off**
+
+With *Folder links for far assets* off, nothing is changed and the export panel shows a red warning per file:
+*… is N folders up (the game loads at most 4): the item can't be placed in the editor*. Fix it by moving the item to a
+shallower collection, or turn the option back on and export again.
+
+**Maps and sharing**
+
+- **Embedded maps** don't need the link: [EmbedItems](Standard-52.-Embedded-Files#embedding-items-embeditems) moves
+  the items to the root of the map and stores each file once. EmbedItems 3.2+ also **creates the folder link again**
+  when someone extracts the items from the map, on their own PC.
+- **Zip files can't hold links.** Zipping with Explorer (*Send to → Compressed folder*) copies the **whole library**
+  into the `_Assets_…` folder, so it works but gets bigger. PowerShell's `Compress-Archive` stores an **empty**
+  folder: the items then miss their files. Zip the folder that holds both the items and the `_Assets_…` link.
 
 ## Icons
 

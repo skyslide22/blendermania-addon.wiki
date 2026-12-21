@@ -57,8 +57,8 @@ item) whose tags fit one of the options.
 
 | Source | Points |
 | --- | --- |
-| **Points Collection** | every empty in the collection, nested collections included, sorted by name |
-| **Empty** | one empty |
+| **Collection of Empties** | every empty in the collection, nested collections included, sorted by name |
+| **Single Empty** | one empty |
 | **Particles** | every particle of an object's particle systems (or one picked system). Good for crowds: scatter hundreds of spectators with a hair particle system. *Ignore Rotation* uses only the positions. |
 | **Curve** | points generated along a curve with a fill rule (count / spacing, alignment, offsets, position across, height), the same rule as a patch layout. Draw the line once, the points follow it. |
 

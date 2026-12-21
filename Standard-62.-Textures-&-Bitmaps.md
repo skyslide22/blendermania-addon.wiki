@@ -39,6 +39,10 @@ An **Image** asset holds one texture file.
 - **Import Image** loads the file into the asset.
 - Images used by **custom materials** must be **`.dds` files with a full mip chain** and lie below `Items`;
   otherwise they're dropped at export (see [Dropped assets](Standard-73.-Troubleshooting#dropped-assets)).
+- Images of **particle bitmaps** must be **DXT5 / BC3** `.dds` files (e.g. `texconv -f BC3_UNORM`): uncompressed
+  ones are invisible in the game, the export warns. See [Standard 51. FX](Standard-51.-FX).
+- Items in deep folders reach the library through a folder link, see
+  [Far asset files and folder links](Standard-70.-Exporting-Items#far-asset-files-and-folder-links).
 - **Settings → Copy images** (scene setting, off by default): off = images that are already inside the game's `Items`
   folder are used **in place**; on = they're copied into the library's own folder (e.g. to edit them). Images from
   outside `Items` are always copied, because items can only use files below `Items`.

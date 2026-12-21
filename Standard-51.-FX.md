@@ -73,7 +73,8 @@ Offsets, direction and hue are read **when a particle is born**: a particle stay
 offset therefore leaves a **trail**, and a turning direction makes **spirals**.
 
 - **Bitmaps** of the particles are **Bitmap assets** (see [Standard 62. Textures & Bitmaps](Standard-62.-Textures-&-Bitmaps)),
-  picked with the asset picker.
+  picked with the asset picker. Their image must be a **block-compressed `.dds` (DXT5 / BC3)** with mipmaps: an
+  uncompressed `.dds` makes the particles **invisible** in the game (the export warns, *uncompressed .dds*).
 - New emitters get the values Nadeo's effects use; an emitter with empty expressions is invisible in the game.
 - Only the GPU spawn, the GPU model and the effect node matter. The CPU sub model, its curves and gradients, and the
   emitter model's vortex do nothing for Trackmania 2020 particles.

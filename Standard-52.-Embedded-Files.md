@@ -81,6 +81,9 @@ reference to a map, so other players see your items complete.
   items that still need EmbedItems (*Needs EmbedItems*).
 - The export panel reminds you: *Items use N custom file(s)* with a **Get EmbedItems** button. *Don't show again*
   hides that hint for this .blend; the (i) button next to *Items / files* brings it back.
+- **Folder links** (`_Assets_<library>`, see
+  [Far asset files](Standard-70.-Exporting-Items#far-asset-files-and-folder-links)): EmbedItems 3.2+ stores the files
+  reached through a link once and creates the link again on extract, with the other player's own `Items` folder.
 <!-- check: add the EmbedItems usage steps (input map, output, options) -->
 
 ![Export panel with the EmbedItems hint](img/extended/52-embeditems-hint.png)

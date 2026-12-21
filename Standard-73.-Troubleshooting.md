@@ -34,6 +34,8 @@ e.g. a moving anchor that is ignored). They don't stop the export.
   again** (see [Logs and reports](Standard-71.-How-the-Achioto-Gbx-Converter-Works#logs-and-reports)).
 - *Could not start blendermania-dotnet*: the converter couldn't be started (missing or blocked by an antivirus).
   Reinstall the addon, or allow the file in your antivirus.
+- *… is N folders up (the game loads at most 4)*: the item can't be placed in the editor; see
+  [Far asset files and folder links](Standard-70.-Exporting-Items#far-asset-files-and-folder-links).
 - *Could not write the item config*: the `.json` is locked by another program (editor, sync tool) or the folder isn't
   writable.
 
@@ -42,6 +44,8 @@ e.g. a moving anchor that is ignored). They don't stop the export.
 | Problem | Cause / fix |
 | --- | --- |
 | **Others see my item without textures** | Own texture files aren't embedded by the map editor: use **EmbedItems**. [Standard 52. Embedded Files](Standard-52.-Embedded-Files) |
+| **Item shows in the item browser but can't be placed** | It uses asset files more than 4 folders above it. Keep **Folder links for far assets** on (default) and export again. [Standard 70](Standard-70.-Exporting-Items#far-asset-files-and-folder-links) |
+| **Particles invisible, sound plays** | The particle bitmap is an uncompressed `.dds`. Save it as **DXT5 / BC3** with mipmaps (the export warns). [Standard 62](Standard-62.-Textures-&-Bitmaps#images) |
 | **Item is missing parts** | A sub-collection without a type is a separate item. Make it a **Container**. [Standard 02](Standard-02.-Collections-&-Item-Structure#container-collections) |
 | **An extra item appeared** | Same cause: a nested Default collection is its own item. |
 | **Item isn't exported at all** | It's ignored, hidden, has no exportable object, or breaks a structure rule. [Standard 02](Standard-02.-Collections-&-Item-Structure#item-collections) |
